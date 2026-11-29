@@ -5,6 +5,8 @@ author: "Hayden Mankin"
 categories: ["Web Development", "HTML/CSS", "Project", "Javascript"]
 excerpt: "A wordpress theme made with Frontity."
 image: "/blog/frontity-theme/3f930b3080.jpg"
+imageWidth: 3206
+imageHeight: 1932
 imageAlt: "Frontity Theme Screenshot"
 ---
 

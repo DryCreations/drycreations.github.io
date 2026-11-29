@@ -112,6 +112,27 @@ export const projects = [
 		cta: 'Source'
 	},
 	{
+		title: 'Camp Relay Map',
+		kind: 'Tool',
+		blurb: 'Local-network relay race board for Apache relay events.',
+		href: 'https://github.com/DryCreations/camp-relay-map',
+		cta: 'Source'
+	},
+	{
+		title: 'pxt-scene-manager',
+		kind: 'Teaching',
+		blurb: 'A MakeCode project.',
+		href: 'https://drycreations.github.io/pxt-scene-manager/',
+		cta: 'Open'
+	},
+	{
+		title: 'Manga Reader',
+		kind: 'Tool',
+		blurb: 'A manga reader that uses the mangadex api.',
+		href: 'https://github.com/DryCreations/manga-reader',
+		cta: 'Source'
+	},
+	{
 		title: 'grading-cli',
 		kind: 'Teaching',
 		blurb: 'Auto grading cli for use with github classroom.',

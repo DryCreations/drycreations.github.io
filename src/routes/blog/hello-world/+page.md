@@ -5,6 +5,8 @@ author: "Hayden Mankin"
 categories: ["Miscellaneous"]
 excerpt: "Welcome to my blog! This post should introduce you to who I am and what this blog is for."
 image: "/blog/hello-world/0a2fdc2bbd.jpg"
+imageWidth: 1280
+imageHeight: 960
 imageAlt: "Author Photo"
 ---
 
@@ -15,7 +17,7 @@ My name is Hayden Mankin, I'm currently an undergrad student studying Computer S
 
 I also have a large interest in generative art, so expect some posts describing my process and how I make images like this
 
-![knots](/blog/hello-world/2a22a0127c.png)
+<img src="/blog/hello-world/2a22a0127c.png" alt="knots" width="2000" height="2000" loading="lazy" />
 
 
 There's a beauty to a lot of things in life, including computers, I think it will be a lot of fun to share what I love via this blog.

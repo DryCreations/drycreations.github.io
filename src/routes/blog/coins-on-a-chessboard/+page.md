@@ -5,6 +5,8 @@ author: "Hayden Mankin"
 categories: ["Computer Science", "Javascript"]
 excerpt: "A write up on a puzzle called the \"The Chessboard Problem\""
 image: "/blog/coins-on-a-chessboard/6753ad67f3.png"
+imageWidth: 800
+imageHeight: 323
 imageAlt: "Coins on a Chessboard"
 ---
 

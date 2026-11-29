@@ -5,6 +5,8 @@ author: "Hayden Mankin"
 categories: ["Project", "School", "HTML/CSS", "Javascript", "Web Development"]
 excerpt: "A full stack web application built by a small team of students with a React frontend, Node server, and SQL database. Provides turn by turn navigation for our universities tunnel system."
 image: "/blog/tunnel-raider/fcf70a728d.webp"
+imageWidth: 1600
+imageHeight: 845
 imageAlt: "Tunnel Raider"
 ---
 

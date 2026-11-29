@@ -5,6 +5,8 @@ author: "Hayden Mankin"
 categories: ["Project", "Computer Science", "Web Development", "HTML/CSS", "Javascript"]
 excerpt: "This project uses machine learning to measure the sentiment of tweets on a flask backend, and display the results on a VueJS Frontend."
 image: "/blog/twitter-sentiment/e4a36c6359.png"
+imageWidth: 1024
+imageHeight: 512
 imageAlt: "Twitter logo"
 ---
 

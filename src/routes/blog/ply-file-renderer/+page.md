@@ -5,6 +5,8 @@ author: "Hayden Mankin"
 categories: ["Project", "Computer Science", "C/C++", "School"]
 excerpt: "Using OpenGL to render a ply file."
 image: "/blog/ply-file-renderer/0363e57d78.png"
+imageWidth: 1205
+imageHeight: 809
 imageAlt: "Bunny"
 ---
 

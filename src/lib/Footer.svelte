@@ -1,12 +1,22 @@
 <script>
 	import { base } from '$app/paths';
 	import { elsewhere, site } from '$lib/site.js';
+	import { page } from '$app/state';
 	import Sketch from '$lib/Sketch.svelte';
+	import { branches } from '$lib/sketches/branches.js';
+	import { polygons } from '$lib/sketches/polygons.js';
+
+	// Each page gets one of the sketches, picked from its address like the old site did.
+	const sketches = [branches, polygons];
+	const pick = (path) =>
+		sketches[[...path].reduce((sum, c) => sum + c.charCodeAt(0), 0) % sketches.length];
 </script>
 
 <footer>
-	<!-- A generative sketch grows along the bottom of every page, where the old blog had a drawing. -->
-	<Sketch />
+	<!-- A generative sketch grows along the bottom of every page, as on the previous site. -->
+	{#key page.url.pathname}
+		<Sketch sketch={pick(page.url.pathname)} />
+	{/key}
 	<div class="container bar">
 		<div class="maker">
 			<img src="{base}/brand/drycreations-avatar.svg" alt="" width="40" height="40" />

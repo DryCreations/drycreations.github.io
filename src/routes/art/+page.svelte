@@ -19,15 +19,6 @@
 <h1 class="page-title">Art</h1>
 <p class="page-lede">Generative art.</p>
 
-<p class="links">
-	<a class="btn btn-primary" href="{base}/sketches/voronoi/index.html">Run the Voronoi sketch</a>
-	<a
-		class="btn"
-		href="https://chalkdustmagazine.com/regulars/on-the-cover/on-the-cover-voronoi-diagrams-and-generative-art/"
-		rel="noopener">Read about it in Chalkdust ↗</a
-	>
-</p>
-
 <div class="grid">
 	{#each pieces as piece, i}
 		<a href="{base}/art/full/{piece}">
@@ -43,12 +34,6 @@
 </div>
 
 <style>
-	.links {
-		display: flex;
-		flex-wrap: wrap;
-		gap: var(--space-4);
-		margin: 0 0 var(--space-8);
-	}
 	.grid {
 		display: grid;
 		grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));

@@ -5,6 +5,8 @@ author: "Hayden Mankin"
 categories: ["Project", "Web Development", "Javascript", "HTML/CSS"]
 excerpt: "A basic todo list app, made with VueJS."
 image: "/blog/another-todo-list/5603793bba.png"
+imageWidth: 3208
+imageHeight: 1411
 imageAlt: "Screenshot of web page"
 ---
 

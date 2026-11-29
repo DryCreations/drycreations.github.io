@@ -1,9 +1,8 @@
 <script>
 	// Runs a p5 sketch in a strip. p5 is only downloaded in the browser, and only when motion is welcome.
 	import { onMount } from 'svelte';
-	import { branches } from '$lib/sketches/branches.js';
 
-	let { sketch = branches, height = 180 } = $props();
+	let { sketch, height = 180 } = $props();
 	let el;
 
 	onMount(() => {

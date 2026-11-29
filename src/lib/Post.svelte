@@ -12,6 +12,9 @@
 	export let excerpt = '';
 	export let image = '';
 	export let imageAlt = '';
+	export let imageWidth = undefined;
+	export let imageHeight = undefined;
+	export let original = '';
 </script>
 
 <svelte:head>
@@ -33,12 +36,17 @@
 	</header>
 
 	{#if image}
-		<img class="cover" src={base + image} alt={imageAlt} />
+		<img class="cover" src={base + image} alt={imageAlt} width={imageWidth} height={imageHeight} />
 	{/if}
 
 	<div class="prose">
 		<slot />
 	</div>
 
+	{#if original}
+		<p class="small muted">
+			First posted at <a href={original} rel="noopener">{new URL(original).hostname}</a>.
+		</p>
+	{/if}
 	<p><a class="more" href="{base}/blog/">← All posts</a></p>
 </article>
