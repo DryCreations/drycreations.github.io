@@ -6,11 +6,13 @@
 </script>
 
 <ul>
-	{#each posts as post}
+	{#each posts as post (post.href)}
 		<li>
 			<p class="small muted meta">
 				<time datetime={post.date}>{formatDate(post.date)}</time>
-				{#each post.categories ?? [] as category}<span class="tag">{category}</span>{/each}
+				{#each post.categories ?? [] as category}
+					<a class="tag" href="{base}/blog/?tag={encodeURIComponent(category)}">{category}</a>
+				{/each}
 			</p>
 			<a
 				class="title"

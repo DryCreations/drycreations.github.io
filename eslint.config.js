@@ -17,7 +17,9 @@ export default [
 		languageOptions: {
 			globals: {
 				...globals.browser,
-				...globals.node
+				...globals.node,
+				// Svelte runes used in .svelte.js modules
+				$state: 'readonly'
 			}
 		}
 	}

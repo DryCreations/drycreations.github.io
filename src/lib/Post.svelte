@@ -1,7 +1,9 @@
 <script>
 	// Layout for every Markdown post. mdsvex passes the frontmatter in as props,
 	// which is why this file uses `export let` and <slot /> instead of runes.
+	import { onMount } from 'svelte';
 	import { base } from '$app/paths';
+	import { page } from '$app/state';
 	import { site } from '$lib/site.js';
 	import { formatDate } from '$lib/date.js';
 
@@ -14,7 +16,22 @@
 	export let imageAlt = '';
 	export let imageWidth = undefined;
 	export let imageHeight = undefined;
-	export let original = '';
+	export let original = ''; // where the post first appeared
+	export let also = ''; // another place it is published
+
+	// Reading time and neighbours come from src/routes/blog/+layout.server.js.
+	const { minutes, newer, older } = page.data;
+
+	// Contents list for long posts. It lives in a side column that is always reserved,
+	// so filling it in after load moves nothing.
+	let body;
+	let headings = [];
+	onMount(() => {
+		headings = [...body.querySelectorAll('h2')].map((h, i) => {
+			h.id ||= `section-${i + 1}`;
+			return { id: h.id, text: h.textContent };
+		});
+	});
 </script>
 
 <svelte:head>
@@ -23,15 +40,22 @@
 	<meta property="og:title" content={title} />
 	<meta property="og:type" content="article" />
 	{#if image}<meta property="og:image" content={site.url + image} />{/if}
+	{#if original}<link rel="canonical" href={original} />{/if}
 </svelte:head>
 
 <article class="post">
 	<header>
-		<p class="small muted"><time datetime={date}>{formatDate(date)}</time> · {author}</p>
+		<p class="small muted">
+			<time datetime={date}>{formatDate(date)}</time> · {author}{minutes
+				? ` · ${minutes} min read`
+				: ''}
+		</p>
 		<h1 class="page-title">{title}</h1>
 		{#if excerpt}<p class="page-lede">{excerpt}</p>{/if}
 		<div class="tags">
-			{#each categories as category}<span class="tag">{category}</span>{/each}
+			{#each categories as category}
+				<a class="tag" href="{base}/blog/?tag={encodeURIComponent(category)}">{category}</a>
+			{/each}
 		</div>
 	</header>
 
@@ -39,14 +63,32 @@
 		<img class="cover" src={base + image} alt={imageAlt} width={imageWidth} height={imageHeight} />
 	{/if}
 
-	<div class="prose">
-		<slot />
+	<div class="columns">
+		<div class="prose" bind:this={body}>
+			<slot />
+		</div>
+		<nav class="contents" aria-label="In this post">
+			{#if headings.length >= 3}
+				<p class="label">In this post</p>
+				<ol>
+					{#each headings as heading}<li><a href="#{heading.id}">{heading.text}</a></li>{/each}
+				</ol>
+			{/if}
+		</nav>
 	</div>
 
-	{#if original}
+	{#if original || also}
 		<p class="small muted">
-			First posted at <a href={original} rel="noopener">{new URL(original).hostname}</a>.
+			{original ? 'First posted at' : 'Also at'}
+			<a href={original || also} rel="noopener">{new URL(original || also).hostname}</a>.
 		</p>
 	{/if}
-	<p><a class="more" href="{base}/blog/">← All posts</a></p>
+
+	<nav class="neighbours" aria-label="More posts">
+		{#if older}<a href={base + older.href}><span class="label">← Older</span>{older.title}</a>{/if}
+		{#if newer}
+			<a class="newer" href={base + newer.href}><span class="label">Newer →</span>{newer.title}</a>
+		{/if}
+	</nav>
+	<p><a class="more" href="{base}/blog/">All posts</a></p>
 </article>

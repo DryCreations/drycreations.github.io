@@ -1,7 +1,11 @@
 <script>
+	import { onMount } from 'svelte';
 	import { base } from '$app/paths';
 	import { page } from '$app/state';
 	import { nav, site } from '$lib/site.js';
+	import { initTheme, theme, toggleTheme } from '$lib/theme.svelte.js';
+
+	onMount(initTheme);
 
 	// "/" only matches the home page; every other link also matches its sub-pages.
 	const current = (href) =>
@@ -19,6 +23,9 @@
 					>{link.label}</a
 				>
 			{/each}
+			<button onclick={toggleTheme} aria-label="Switch between light and dark">
+				{theme.value === 'dark' ? 'Light' : 'Dark'}
+			</button>
 		</nav>
 	</div>
 </header>
@@ -40,9 +47,11 @@
 	nav {
 		display: flex;
 		flex-wrap: wrap;
+		align-items: center;
 		gap: var(--space-1);
 	}
-	nav a {
+	nav a,
+	nav button {
 		font-family: var(--font-typewriter);
 		font-size: 15px;
 		line-height: 20px;
@@ -51,6 +60,7 @@
 		padding: var(--space-2) var(--space-3);
 		color: var(--ink-muted);
 		text-decoration: none;
+		border: 0;
 		border-bottom: 3px solid transparent;
 	}
 	nav a:hover {
@@ -61,5 +71,16 @@
 		background: var(--violet);
 		color: var(--on-violet);
 		border-bottom-color: var(--ink);
+	}
+	nav button {
+		min-width: 4.5em; /* "Light" and "Dark" take the same room, so the bar never shifts */
+		margin-left: var(--space-2);
+		border: 2px solid var(--ink-muted);
+		background: none;
+		cursor: pointer;
+	}
+	nav button:hover {
+		color: var(--ink);
+		border-color: var(--ink);
 	}
 </style>

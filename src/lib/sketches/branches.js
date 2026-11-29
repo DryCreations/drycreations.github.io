@@ -2,7 +2,8 @@
 // Hayden's sketch from the previous version of this site, changed only to draw inside a given
 // element and to take its colours from the theme.
 
-export function branches(p, el) {
+// `seeds` is how many stems start together and `speed` how many steps run per frame.
+export function branches(p, el, { seeds = 1, speed = 1 } = {}) {
 	const css = getComputedStyle(el);
 	const ink = p.color(css.getPropertyValue('--violet-text').trim());
 	const ground = p.color(css.getPropertyValue('--bg-000').trim());
@@ -33,6 +34,10 @@ export function branches(p, el) {
 
 	p.draw = function () {
 		if (p.millis() - startTime > maxRuntime) return nextRound();
+		for (let n = 0; n < speed; n++) grow();
+	};
+
+	function grow() {
 		if (agents.length > maxAgents) agents.splice(maxAgents);
 
 		for (let i = agents.length - 1; i >= 0; i--) {
@@ -73,7 +78,7 @@ export function branches(p, el) {
 			}
 		}
 		if (agents.length === 0) nextRound();
-	};
+	}
 
 	p.windowResized = function () {
 		p.resizeCanvas(el.offsetWidth, el.offsetHeight);
@@ -95,17 +100,18 @@ export function branches(p, el) {
 
 	function startSimulation() {
 		startTime = p.millis();
-		const angle = -p.PI / 2 + p.random(-p.PI / 2, p.PI / 2);
-		agents = [
-			new Agent(
-				p.random(p.width),
-				p.height + initialSize,
-				angle,
-				initialSize,
-				initialBranchProbability,
-				maxBranchLength
-			)
-		];
+		agents = Array.from(
+			{ length: seeds },
+			() =>
+				new Agent(
+					p.random(p.width),
+					p.height + initialSize / 2,
+					-p.PI / 2 + p.random(-p.PI / 3, p.PI / 3),
+					initialSize,
+					initialBranchProbability,
+					maxBranchLength
+				)
+		);
 		p.loop();
 	}
 

@@ -74,49 +74,38 @@ export const published = [
 	}
 ];
 
-// Projects page. Blurbs are the descriptions Hayden gave each project.
+// Projects page, grouped by `kind`. Blurbs are the descriptions Hayden gave each project.
+// `cover` is optional: a 960px-wide image under static/projects/ and its height.
 export const projects = [
 	{
 		title: 'Liberty Run',
-		kind: 'Game',
+		kind: 'Games',
 		status: 'Demo out',
 		blurb: 'A Go Rogue-Lite.',
 		href: 'https://drycreations.itch.io/liberty-run',
-		cta: 'Play on itch'
+		cta: 'Play on itch',
+		cover: { src: '/projects/liberty-run.jpg', height: 449 }
 	},
 	{
 		title: 'Dive',
-		kind: 'Game',
+		kind: 'Games',
 		status: 'In progress',
 		blurb: 'A dive bar simulation/management game. My main passion project.'
+	},
+	{
+		title: 'BotsRL',
+		kind: 'Games',
+		blurb: 'Incomplete 7DRL 2025 Project.',
+		href: 'https://drycreations.itch.io/botsrl',
+		cta: 'Play on itch'
 	},
 	{
 		title: 'Voronoi diagram generator',
 		kind: 'Generative art',
 		blurb: 'The sketch behind the cover of Chalkdust issue 21.',
 		href: '/sketches/voronoi/index.html',
-		cta: 'Run it'
-	},
-	{
-		title: 'BotsRL',
-		kind: 'Game',
-		blurb: 'Incomplete 7DRL 2025 Project.',
-		href: 'https://drycreations.itch.io/botsrl',
-		cta: 'Play on itch'
-	},
-	{
-		title: 'Camp Scoreboard',
-		kind: 'Tool',
-		blurb: 'A quick vibe coded scoreboard for use at a summer camp.',
-		href: 'https://github.com/DryCreations/camp-scoreboard',
-		cta: 'Source'
-	},
-	{
-		title: 'Camp Relay Map',
-		kind: 'Tool',
-		blurb: 'Local-network relay race board for Apache relay events.',
-		href: 'https://github.com/DryCreations/camp-relay-map',
-		cta: 'Source'
+		cta: 'Run it',
+		cover: { src: '/projects/voronoi.jpg', height: 411 }
 	},
 	{
 		title: 'pxt-scene-manager',
@@ -124,13 +113,6 @@ export const projects = [
 		blurb: 'A MakeCode project.',
 		href: 'https://drycreations.github.io/pxt-scene-manager/',
 		cta: 'Open'
-	},
-	{
-		title: 'Manga Reader',
-		kind: 'Tool',
-		blurb: 'A manga reader that uses the mangadex api.',
-		href: 'https://github.com/DryCreations/manga-reader',
-		cta: 'Source'
 	},
 	{
 		title: 'grading-cli',
@@ -147,8 +129,29 @@ export const projects = [
 		cta: 'Source'
 	},
 	{
+		title: 'Camp Scoreboard',
+		kind: 'Tools',
+		blurb: 'A quick vibe coded scoreboard for use at a summer camp.',
+		href: 'https://github.com/DryCreations/camp-scoreboard',
+		cta: 'Source'
+	},
+	{
+		title: 'Camp Relay Map',
+		kind: 'Tools',
+		blurb: 'Local-network relay race board for Apache relay events.',
+		href: 'https://github.com/DryCreations/camp-relay-map',
+		cta: 'Source'
+	},
+	{
+		title: 'Manga Reader',
+		kind: 'Tools',
+		blurb: 'A manga reader that uses the mangadex api.',
+		href: 'https://github.com/DryCreations/manga-reader',
+		cta: 'Source'
+	},
+	{
 		title: 'screenshot-workflow',
-		kind: 'Tool',
+		kind: 'Tools',
 		blurb:
 			'This workflow will run a local server in a GitHub action, take screenshots using Playwright, upload those screenshots to Imgur, and post them as a comment on an issue or pull request.',
 		href: 'https://github.com/DryCreations/screenshot-workflow',

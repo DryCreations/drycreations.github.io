@@ -32,23 +32,37 @@ That creates `src/routes/blog/my-post-title/+page.md`. Fill in the frontmatter a
 - Posts are Markdown with Svelte allowed (MDsveX), so a post can import and use components.
 - In post text, write `&#123;` and `&#125;` for literal curly braces outside code blocks.
 
+## Widgets in posts
+
+Posts can use these by importing them in a `<script>` block at the top of the Markdown file.
+
+| Widget       | Import                           | What it does                                                                                                                                                              |
+| ------------ | -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `P5Canvas`   | `$lib/widgets/P5Canvas.svelte`   | A p5 sketch inline. Props: `id`, `sketch`, `ratio`                                                                                                                        |
+| `Playground` | `$lib/widgets/Playground.svelte` | A p5 sketch with sliders, checkboxes and colour pickers, plus Restart and Save PNG. Props: `sketch`, `controls`, `title`, `ratio`. The file has a full example at the top |
+| `Embed`      | `$lib/widgets/Embed.svelte`      | A standalone page (a sketch or tool under `static/`, or another site) that loads when the reader presses Run. Props: `src`, `title`, `ratio`                              |
+
+Give widgets a `ratio` (width / height) so their space is reserved before they load.
+
+Optional frontmatter: `original` (where a post first appeared; also sets the canonical link) and `also` (another place it is published).
+
 ## Change other things
 
-| What                                                 | Where                                                                                                |
-| ---------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
-| Bio, about text, navigation, links, project list     | `src/lib/site.js`                                                                                    |
-| Writing published elsewhere (shown in the blog list) | `published` in `src/lib/site.js`                                                                     |
-| Gallery pieces                                       | `static/art/thumb/` and `static/art/full/` (same file names), count in `src/routes/art/+page.svelte` |
-| Photos                                               | drop files in `src/lib/photos/`                                                                      |
-| Colours, fonts, spacing                              | `src/app.css`                                                                                        |
-| Logo files                                           | `static/brand/`                                                                                      |
-| Footer sketch                                        | `src/lib/sketches/branches.js`                                                                       |
+| What                                                 | Where                                                                                                   |
+| ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| Bio, about text, navigation, links, project list     | `src/lib/site.js`                                                                                       |
+| Writing published elsewhere (shown in the blog list) | `published` in `src/lib/site.js`                                                                        |
+| Gallery pieces                                       | `src/lib/art.js` (title, year, note, linked post); images in `static/art/thumb/` and `static/art/full/` |
+| Photos                                               | drop files in `src/lib/photos/`                                                                         |
+| Colours, fonts, spacing                              | `src/app.css`                                                                                           |
+| Logo files                                           | `static/brand/`                                                                                         |
+| Home and footer sketches                             | `src/lib/sketches/`; the footer's list is in `src/lib/Footer.svelte`                                    |
 
-The theme follows the DryCreations design system. Light and dark follow the visitor's system setting.
+The theme follows the DryCreations design system. Light and dark follow the visitor's system setting until they use the switch in the header.
 
 ## Where things came from
 
-- The 2019 to 2021 posts were moved over from the old Netlify blog.
+- The 2019 to 2021 posts were moved over from the old Netlify blog; the Liberty Run devlogs from itch.io; one post from dev.to; the p5 demo from `svelte-kit-blog`.
 - The gallery pieces are from that blog's gallery.
 - `static/sketches/voronoi/` is a copy of the `chalkdust-voronoi` repo.
 - The layout follows the old `svelte-kit-blog` template.
