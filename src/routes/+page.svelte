@@ -15,7 +15,7 @@
 
 <!-- A live sketch grows behind the introduction. The text sits on its own plain panel. -->
 <section class="hero">
-	<Sketch sketch={branches} options={{ seeds: 5, speed: 4 }} fill />
+	<Sketch sketch={branches} options={{ seeds: 6, speed: 2 }} fill />
 	<div class="intro">
 		<div class="who">
 			<img src="{base}/brand/drycreations-avatar.svg" alt="" width="112" height="112" />

@@ -7,22 +7,20 @@
 </script>
 
 <footer>
-	<!-- A generative sketch runs along the bottom of every page, as on the previous site. -->
-	<div class="strip">
-		{#key page.url.pathname}
-			<Sketch sketch={sketchFor(page.url.pathname)} />
-		{/key}
-	</div>
+	<!-- A generative sketch fills the footer on every page. The text sits on cards above it. -->
+	{#key page.url.pathname}
+		<Sketch sketch={sketchFor(page.url.pathname)} options={{ seeds: 4 }} fill />
+	{/key}
 	<div class="container bar">
-		<div class="maker">
+		<div class="card maker">
 			<img src="{base}/brand/drycreations-avatar.svg" alt="" width="40" height="40" />
-			<p class="small muted">
+			<p class="small">
 				© {new Date().getFullYear()}
-				{site.person}<br />Built with SvelteKit and MDsveX
+				{site.person}<br /><span class="muted">Built with SvelteKit and MDsveX</span>
 			</p>
 		</div>
-		<ul>
-			{#each elsewhere as link}
+		<ul class="card">
+			{#each elsewhere as link (link.href)}
 				<li><a href={link.href} rel="me noopener">{link.label}</a></li>
 			{/each}
 			<li><a href="{base}/rss.xml">RSS</a></li>
@@ -32,19 +30,26 @@
 
 <style>
 	footer {
+		position: relative;
+		display: flex;
+		align-items: flex-end;
+		min-height: 300px;
+		border-top: var(--stroke-frame) solid var(--ink);
 		background: var(--bg-000);
 	}
-	.strip {
-		height: 180px;
-		border-top: var(--stroke-frame) solid var(--ink);
-	}
 	.bar {
+		position: relative;
 		display: flex;
 		flex-wrap: wrap;
-		align-items: center;
+		align-items: flex-end;
 		justify-content: space-between;
-		gap: var(--space-4) var(--space-6);
+		gap: var(--space-4);
 		padding-block: var(--space-6);
+	}
+	.card {
+		padding: var(--space-3) var(--space-4);
+		border: var(--stroke-frame) solid var(--ink);
+		background: var(--bg-100);
 	}
 	.maker {
 		display: flex;
@@ -59,7 +64,6 @@
 		flex-wrap: wrap;
 		gap: var(--space-4);
 		margin: 0;
-		padding: 0;
 		list-style: none;
 	}
 	a {

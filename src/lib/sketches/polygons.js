@@ -40,7 +40,7 @@ export function polygons(s) {
 
 			// shapes come slower and sit further apart the higher the pile gets
 			const climbed = 1 - y / s.height;
-			wait = Math.round(climbed ** 3 * 5);
+			wait = 4 + Math.round(climbed ** 3 * 12);
 			y -= (6 + 12 * climbed) * (0.3 + climbed ** 3 * 2);
 		}
 	};

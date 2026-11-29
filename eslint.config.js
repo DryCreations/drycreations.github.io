@@ -14,6 +14,12 @@ export default [
 	prettier,
 	...svelte.configs['flat/prettier'],
 	{
+		rules: {
+			// links are built with the base helper in src/lib/base.js
+			'svelte/no-navigation-without-resolve': 'off',
+			// lists here are static, so keys add nothing
+			'svelte/require-each-key': 'off'
+		},
 		languageOptions: {
 			globals: {
 				...globals.browser,

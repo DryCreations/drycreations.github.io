@@ -1,5 +1,5 @@
 // Stacked wave lines, drawn one at a time from the top. Lines lower down wander further.
-// After the last line it clears and starts again.
+// It stops after the last line.
 
 export function waves(s) {
 	const { ctx, random, noise } = s;
@@ -18,9 +18,9 @@ export function waves(s) {
 	restart();
 
 	return {
-		fps: 12,
+		fps: 6,
 		draw() {
-			if (y > s.height) return restart();
+			if (y > s.height) return false;
 			const depth = y / s.height;
 			ctx.strokeStyle = random() < 0.1 ? accent : ink;
 			ctx.lineWidth = 1.5;

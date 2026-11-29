@@ -16,9 +16,7 @@ export function branches(s, { seeds = 1, speed = 1 } = {}) {
 	const initialBranchProbability = random(0.002, 0.008);
 	const maxBranchLength = random(80, 150);
 	const minBranchLength = random(20, 40);
-	const iterations = Math.floor(random(5, 16));
 	let agents = [];
-	let round = 0;
 	let startTime;
 
 	function agent(x, y, angle, size, branchProbability, maxLength) {
@@ -48,16 +46,6 @@ export function branches(s, { seeds = 1, speed = 1 } = {}) {
 				maxBranchLength
 			)
 		);
-	}
-
-	function nextRound() {
-		if (round >= iterations) return false;
-		// wash the last growth back toward the ground colour, then grow again
-		ctx.globalAlpha = 0.24;
-		ctx.fillStyle = ground;
-		ctx.fillRect(0, 0, s.width, s.height);
-		round++;
-		seed();
 	}
 
 	function grow() {
@@ -113,7 +101,8 @@ export function branches(s, { seeds = 1, speed = 1 } = {}) {
 	return {
 		fps: 30,
 		draw() {
-			if (performance.now() - startTime > maxRuntime || agents.length === 0) return nextRound();
+			// one growth, then it rests
+			if (performance.now() - startTime > maxRuntime || agents.length === 0) return false;
 			for (let n = 0; n < speed; n++) grow();
 		}
 	};

@@ -363,31 +363,6 @@ button.tag:hover {
 	max-width: 68ch;
 }
 
-/* Code highlighting marks HTML tags with a "tag" class too. Keep the label style out of code. */
-.prose pre .tag {
-	display: inline;
-	padding: 0;
-	border: 0;
-	background: none;
-	color: inherit;
-	font: inherit;
-	letter-spacing: 0;
-	text-transform: none;
-}
-.prose pre .comment {
-	color: var(--ink-muted);
-}
-.prose pre .keyword,
-.prose pre .function,
-.prose pre .tag {
-	color: var(--violet-text);
-}
-.prose pre .string,
-.prose pre .number,
-.prose pre .attr-value {
-	font-weight: 700;
-}
-
 /* Post page */
 .post > header {
 	margin-bottom: var(--space-8);
@@ -405,28 +380,6 @@ button.tag:hover {
 }
 .post .prose {
 	margin-bottom: var(--space-12);
-}
-
-/* Task lists and the live code editors (Klipse) inside posts */
-.prose li:has(> input[type='checkbox']) {
-	list-style: none;
-	margin-left: calc(-1 * var(--space-6));
-}
-.prose .CodeMirror {
-	height: auto;
-	font-family: var(--font-mono);
-	font-size: 13px;
-	border: 1px solid var(--line);
-	/* the editor brings its own light colours, so it keeps a paper ground in both themes */
-	background: #fbf9f4;
-	color: #15161c;
-}
-.prose .CodeMirror pre {
-	margin: 0;
-	padding: 0 4px;
-	border: 0;
-	background: none;
-	overflow: visible;
 }
 
 /* Post body */
@@ -467,19 +420,6 @@ button.tag:hover {
 	font-family: var(--font-typewriter);
 	font-size: 18px;
 	line-height: 26px;
-}
-.prose :not(pre) > code {
-	padding: 0 4px;
-	background: var(--bg-000);
-}
-.prose pre {
-	padding: var(--space-4);
-	overflow-x: auto;
-	background: var(--bg-000);
-	border: 1px solid var(--line);
-	font-size: 13px;
-	line-height: 20px;
-	tab-size: 2;
 }
 .prose img,
 .prose video,
@@ -522,4 +462,147 @@ button.tag:hover {
 	.btn-primary:hover {
 		transform: none;
 	}
+}
+
+/* Code. Blocks share the frame of quotes and images; colours are two inks, violet and muted. */
+.prose :not(pre) > code {
+	padding: 1px 5px;
+	border: 1px solid var(--bg-000);
+	background: var(--bg-200);
+	font-size: 0.93em;
+}
+.prose pre {
+	margin-block: var(--space-6);
+	padding: var(--space-4);
+	overflow-x: auto;
+	border: var(--stroke-frame) solid var(--ink);
+	background: var(--bg-200);
+	font-size: 13.5px;
+	line-height: 22px;
+	tab-size: 2;
+	scrollbar-width: thin;
+	scrollbar-color: var(--ink-muted) transparent;
+}
+.prose pre code {
+	font-family: var(--font-mono);
+}
+/* the highlighter marks HTML tags with a "tag" class too: keep the label style out of code */
+.prose pre .tag {
+	display: inline;
+	padding: 0;
+	border: 0;
+	background: none;
+	font: inherit;
+	letter-spacing: 0;
+	text-transform: none;
+}
+.prose pre .comment,
+.prose pre .prolog,
+.prose pre .punctuation,
+.prose pre .operator {
+	color: var(--ink-muted);
+}
+.prose pre .comment {
+	font-style: italic;
+}
+.prose pre .keyword,
+.prose pre .function,
+.prose pre .class-name,
+.prose pre .tag,
+.prose pre .selector,
+.prose pre .builtin {
+	color: var(--violet-text);
+}
+.prose pre .keyword {
+	font-weight: 700;
+}
+.prose pre .string,
+.prose pre .number,
+.prose pre .boolean,
+.prose pre .attr-value {
+	font-weight: 700;
+}
+.prose li:has(> input[type='checkbox']) {
+	list-style: none;
+	margin-left: calc(-1 * var(--space-6));
+}
+
+/* Live code: an editable block with a Run button and an output pane */
+.livecode {
+	margin-block: var(--space-6);
+	border: var(--stroke-frame) solid var(--ink);
+	background: var(--bg-200);
+}
+.livecode-bar {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4);
+	border-bottom: var(--stroke-frame) solid var(--ink);
+	background: var(--violet);
+	color: var(--on-violet);
+}
+.livecode-bar .btn {
+	padding: 4px var(--space-4);
+}
+.livecode textarea {
+	display: block;
+	width: 100%;
+	padding: var(--space-4);
+	border: 0;
+	resize: vertical;
+	background: var(--bg-200);
+	color: var(--ink);
+	font-family: var(--font-mono);
+	font-size: 13.5px;
+	line-height: 22px;
+	tab-size: 2;
+	white-space: pre;
+	overflow-x: auto;
+}
+.prose .livecode-output {
+	margin: 0;
+	border: 0;
+	border-top: var(--stroke-frame) solid var(--ink);
+	background: var(--bg-000);
+	white-space: pre-wrap;
+}
+
+/* Image viewer (posts, projects) and what opens it */
+.zoomable {
+	cursor: zoom-in;
+}
+dialog {
+	width: min(94vw, 80rem);
+	max-height: 94vh;
+	padding: var(--space-4);
+	border: var(--stroke-frame) solid var(--ink);
+	background: var(--bg-100);
+	color: var(--ink);
+}
+dialog::backdrop {
+	background: #15161c;
+	opacity: 0.85;
+}
+dialog > img {
+	display: block;
+	width: 100%;
+	max-height: 76vh;
+	object-fit: contain;
+	background: var(--bg-000);
+}
+dialog .caption {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--space-4);
+	margin-top: var(--space-4);
+}
+dialog .caption p {
+	margin: 0;
+}
+dialog .controls {
+	display: flex;
+	gap: var(--space-2);
 }

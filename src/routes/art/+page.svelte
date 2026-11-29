@@ -86,41 +86,7 @@
 		aspect-ratio: 1;
 		object-fit: cover;
 	}
-	dialog {
-		width: min(92vw, 60rem);
-		max-height: 94vh;
-		padding: var(--space-4);
-		border: var(--stroke-frame) solid var(--ink);
-		background: var(--bg-100);
-		color: var(--ink);
-	}
-	dialog::backdrop {
-		background: #15161c;
-		opacity: 0.85;
-	}
-	dialog img {
-		display: block;
-		width: 100%;
-		max-height: 72vh;
-		object-fit: contain;
-		background: var(--bg-000);
-	}
-	.caption {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		justify-content: space-between;
-		gap: var(--space-4);
-		margin-top: var(--space-4);
-	}
-	.caption p {
-		margin: 0;
-	}
 	.caption .label {
 		margin-right: var(--space-2);
-	}
-	.controls {
-		display: flex;
-		gap: var(--space-2);
 	}
 </style>

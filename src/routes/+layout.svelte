@@ -2,6 +2,7 @@
 	import '../app.css';
 	import Header from '#lib/Header.svelte';
 	import Footer from '#lib/Footer.svelte';
+	import Lightbox from '#lib/Lightbox.svelte';
 	import { site } from '#lib/site.js';
 
 	let { children } = $props();
@@ -18,3 +19,4 @@
 	{@render children()}
 </main>
 <Footer />
+<Lightbox />

@@ -1,5 +1,4 @@
-// Elementary cellular automata, one row per frame. When the strip fills it starts over with
-// another rule. A nod to the CellularAutomata Processing sketch from 2017.
+// Elementary cellular automata, one row at a time. It stops when the box is full. A nod to the CellularAutomata Processing sketch from 2017.
 
 const RULES = [30, 45, 73, 90, 105, 110, 150];
 
@@ -25,9 +24,9 @@ export function automata(s) {
 	restart();
 
 	return {
-		fps: 20,
+		fps: 8,
 		draw() {
-			if (y >= s.height) restart();
+			if (y >= s.height) return false;
 			ctx.fillStyle = random() < 0.08 ? accent : ink; // the odd row comes out violet
 			cells.forEach((alive, x) => alive && ctx.fillRect(x * size, y, size - 1, size - 1));
 			cells = cells.map((_, i) => {
