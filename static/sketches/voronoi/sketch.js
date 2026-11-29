@@ -65,7 +65,7 @@ let needsRedraw = {
 };
 
 function setup() {
-  createCanvas(width, height);
+  createCanvas(width, height).parent('canvas-container'); // inside the layout, so CSS can size it
   noLoop(); // Stop continuous rendering
   noStroke()
   const container = document.getElementById('canvas-container');

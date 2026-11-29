@@ -1,7 +1,7 @@
 <script>
 	// The blog index: an archive tree and tags on the side, a page of posts beside it.
 	// Everything filters in the browser; the full list is small.
-	import { onMount } from 'svelte';
+	import { afterNavigate } from '$app/navigation';
 	import { site } from '#lib/site.js';
 	import PostList from '#lib/PostList.svelte';
 
@@ -28,9 +28,10 @@
 	let page = $state(1);
 	let filtersOpen = $state(false); // phones start with the archive and tags folded away
 
-	// A tag link from a post arrives as /blog/?tag=Name.
-	onMount(() => {
+	// A tag link arrives as /blog/?tag=Name, also from a row on this page, which does not reload it.
+	afterNavigate(() => {
 		tag = new URLSearchParams(location.search).get('tag') ?? '';
+		page = 1;
 	});
 
 	// The archive tree: years, newest first, each with its months and how many posts they hold.
