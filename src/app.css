@@ -340,6 +340,7 @@ button.tag:hover {
 	display: grid;
 	grid-template-columns: repeat(auto-fit, minmax(min(100%, 28rem), 1fr));
 	gap: var(--space-4);
+	align-items: start; /* a frame hugs its own picture when shapes differ in a row */
 	margin: var(--space-8) 0;
 }
 .project .shots a {
