@@ -1,5 +1,5 @@
 ---
-layout: project
+template: project
 title: "pxt-scene-manager"
 kind: "Teaching"
 order: 5

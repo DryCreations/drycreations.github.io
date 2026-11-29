@@ -486,41 +486,37 @@ button.tag:hover {
 .prose pre code {
 	font-family: var(--font-mono);
 }
-/* the highlighter marks HTML tags with a "tag" class too: keep the label style out of code */
-.prose pre .tag {
-	display: inline;
-	padding: 0;
-	border: 0;
-	background: none;
-	font: inherit;
-	letter-spacing: 0;
-	text-transform: none;
-}
-.prose pre .comment,
-.prose pre .prolog,
-.prose pre .punctuation,
-.prose pre .operator {
+.prose pre .tok.comment,
+.prose pre .tok.punctuation,
+.prose pre .tok.operator,
+.prose pre .tok.list_marker,
+.prose pre .tok.blockquote_marker {
 	color: var(--ink-muted);
 }
-.prose pre .comment {
+.prose pre .tok.comment {
 	font-style: italic;
 }
-.prose pre .keyword,
-.prose pre .function,
-.prose pre .class-name,
-.prose pre .tag,
-.prose pre .selector,
-.prose pre .builtin {
+.prose pre .tok.keyword,
+.prose pre .tok.function,
+.prose pre .tok.type,
+.prose pre .tok.tag,
+.prose pre .tok.heading,
+.prose pre .tok.builtin {
 	color: var(--violet-text);
 }
-.prose pre .keyword {
+.prose pre .tok.keyword,
+.prose pre .tok.heading,
+.prose pre .tok.string,
+.prose pre .tok.number,
+.prose pre .tok.boolean,
+.prose pre .tok.bold {
 	font-weight: 700;
 }
-.prose pre .string,
-.prose pre .number,
-.prose pre .boolean,
-.prose pre .attr-value {
-	font-weight: 700;
+.prose pre .tok.italic {
+	font-style: italic;
+}
+.prose pre .tok.strike {
+	text-decoration: line-through;
 }
 .prose li:has(> input[type='checkbox']) {
 	list-style: none;

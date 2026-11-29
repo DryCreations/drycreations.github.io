@@ -14,23 +14,23 @@
 		"new-project": "node tools/new.js project"
 	},
 	"devDependencies": {
-		"@eslint/compat": "^1.2.5",
-		"@eslint/js": "^9.18.0",
+		"@eslint/compat": "^2.1.1",
+		"@eslint/js": "^10.0.1",
 		"@sveltejs/adapter-static": "^4.0.1",
 		"@sveltejs/kit": "^3.4.1",
 		"@sveltejs/vite-plugin-svelte": "^7.3.2",
-		"eslint": "^9.18.0",
+		"eslint": "^10.16.0",
 		"eslint-config-prettier": "^10.0.1",
 		"eslint-plugin-svelte": "^3.24.1",
-		"globals": "^15.14.0",
-		"mdsvex": "^0.12.8",
+		"globals": "^17.14.0",
+		"mdsvex": "^1.1.0",
 		"prettier": "^3.4.2",
-		"prettier-plugin-svelte": "^3.5.2",
+		"prettier-plugin-svelte": "^4.2.0",
 		"svelte": "^5.59.2",
 		"vite": "^8.4.0"
 	},
 	"dependencies": {
-		"p5": "^1.11.2"
+		"p5": "^2.4.0"
 	},
 	"imports": {
 		"#lib/*": "./src/lib/*"

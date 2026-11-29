@@ -17,8 +17,10 @@
 			<a
 				class="title"
 				href={post.external ? post.href : base + post.href}
-				rel={post.external ? 'noopener' : undefined}>{post.title}{post.external ? ' ↗' : ''}</a
+				rel={post.external ? 'noopener' : undefined}
 			>
+				{post.title}{post.external ? ' ↗' : ''}
+			</a>
 			{#if post.excerpt}<p class="excerpt">{post.excerpt}</p>{/if}
 		</li>
 	{/each}

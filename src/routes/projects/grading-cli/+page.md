@@ -1,5 +1,5 @@
 ---
-layout: project
+template: project
 title: "grading-cli"
 kind: "Teaching"
 order: 6

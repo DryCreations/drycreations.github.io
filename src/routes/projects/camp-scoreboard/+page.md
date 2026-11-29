@@ -1,5 +1,5 @@
 ---
-layout: project
+template: project
 title: "Camp Scoreboard"
 kind: "Tools"
 order: 8

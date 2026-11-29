@@ -1,6 +1,5 @@
 <script>
-	// Layout for every Markdown post. mdsvex passes the frontmatter in as props,
-	// which is why this file uses `export let` and <slot /> instead of runes.
+	// Template for every Markdown post (the default mdsvex template).
 	import { onMount } from 'svelte';
 	import { base } from '#lib/base.js';
 	import { page } from '$app/state';
@@ -9,26 +8,30 @@
 	import Sketch from '#lib/Sketch.svelte';
 	import { sketches } from '#lib/sketches/index.js';
 
-	export let title;
-	export let date;
-	export let author = site.person;
-	export let categories = [];
-	export let excerpt = '';
-	export let image = '';
-	export let imageAlt = '';
-	export let imageWidth = undefined;
-	export let imageHeight = undefined;
-	export let original = ''; // where the post first appeared
-	export let also = ''; // another place it is published
-	export let sketch = ''; // name of a sketch from src/lib/sketches to show as a banner
+	// mdsvex passes each frontmatter field as a prop, and the page body as `children`.
+	let {
+		children,
+		title,
+		date,
+		author = site.person,
+		categories = [],
+		excerpt = '',
+		image = '',
+		imageAlt = '',
+		imageWidth = undefined,
+		imageHeight = undefined,
+		original = '',
+		also = '',
+		sketch = ''
+	} = $props();
 
 	// Reading time and neighbours come from src/routes/blog/+layout.server.js.
-	const { minutes, newer, older } = page.data;
+	const { minutes, newer, older } = $derived(page.data);
 
 	// Contents list for long posts. It lives in a side column that is always reserved,
 	// so filling it in after load moves nothing.
-	let body;
-	let headings = [];
+	let body = $state();
+	let headings = $state([]);
 	onMount(() => {
 		headings = [...body.querySelectorAll('h2')].map((h, i) => {
 			h.id ||= `section-${i + 1}`;
@@ -79,7 +82,7 @@
 
 	<div class="columns">
 		<div class="prose" bind:this={body}>
-			<slot />
+			{@render children?.()}
 		</div>
 		<nav class="contents" aria-label="In this post">
 			{#if headings.length >= 3}

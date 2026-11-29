@@ -2,7 +2,8 @@
 // Build time only, like posts.js.
 const files = import.meta.glob('/src/routes/projects/*/+page.md', {
 	eager: true,
-	import: 'metadata'
+	query: '?metadata',
+	import: 'default'
 });
 
 export const projects = Object.entries(files)

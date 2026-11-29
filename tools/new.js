@@ -29,7 +29,7 @@ date: "${new Date().toISOString().slice(0, 10)}"
 author: "Hayden Mankin"
 categories: []
 excerpt: ""`
-		: `layout: project
+		: `template: project
 title: ${JSON.stringify(title)}
 kind: "Tools"
 order: 99

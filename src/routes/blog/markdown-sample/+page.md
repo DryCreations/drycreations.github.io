@@ -6,6 +6,12 @@ categories: ["Blog Features"]
 excerpt: "A collection of different markdown elements, along with how they are rendered by the blog."
 ---
 
+<script>
+	import LiveCode from '#lib/widgets/LiveCode.svelte';
+</script>
+
+<LiveCode />
+
 
 ## Headings
 
@@ -28,22 +34,18 @@ excerpt: "A collection of different markdown elements, along with how they are r
 ## Emphasis
 
 ```md
-*This text will be italic*
-_This will also be italic_
+_This text will be italic_
 
-**This text will be bold**
-__This will also be bold__
+*This text will be bold*
 
-_You **can** combine them_
+_You *can* combine them_
 ```
 
-*This text will be italic*
-_This will also be italic_
+_This text will be italic_
 
-**This text will be bold**
-__This will also be bold__
+*This text will be bold*
 
-_You **can** combine them_
+_You *can* combine them_
 
 ## Lists
 
@@ -88,11 +90,11 @@ _You **can** combine them_
 ## Links
 
 ```md
-http://github.com - automatic!
+<http://github.com> - automatic!
 [GitHub](http://github.com)
 ```
 
-http://github.com - automatic!
+<http://github.com> - automatic!
 [GitHub](http://github.com)
 
 ## Strikethrough
@@ -138,15 +140,15 @@ I think you should use an
 
 ### Simple Code Blocks
 
-```md
-\`\`\`
+````md
+```
 function fancyAlert(arg) {
   if(arg) {
     $.facebox({div:'#foo'})
   }
 }
-\`\`\`
 ```
+````
 
 ```
 function fancyAlert(arg) {
@@ -158,13 +160,13 @@ function fancyAlert(arg) {
 
 ### Syntax Highlighting
 
-```md
-\`\`\`python
+````md
+```python
 def foo():
     if not bar:
         return True
-\`\`\`
 ```
+````
 
 ```python
 def foo():
@@ -174,16 +176,16 @@ def foo():
 
 ### Live Code
 
-```md
-\`\`\`eval-js
+````md
+```eval-js
 let f = (i) => {
   if (i < 2) return 1;
   return f(i - 1) + f(i - 2);
 }
 
 [...Array(10).keys()].map(f)
-\`\`\`
 ```
+````
 
 ```eval-js
 let f = (i) => {
@@ -197,13 +199,13 @@ let f = (i) => {
 ## Task Lists
 
 ```md
-- [x] [links](), **formatting**, and <del>tags</del> supported
+- [x] [links](), *formatting*, and <del>tags</del> supported
 - [x] list syntax required (any unordered or ordered list supported)
 - [x] this is a complete item
 - [ ] this is an incomplete item
 ```
 
-- [x] [links](), **formatting**, and <del>tags</del> supported
+- [x] [links](), *formatting*, and <del>tags</del> supported
 - [x] list syntax required (any unordered or ordered list supported)
 - [x] this is a complete item
 - [ ] this is an incomplete item
@@ -212,13 +214,13 @@ let f = (i) => {
 ## Tables
 
 ```md
-First Header | Second Header
------------- | -------------
-Content from cell 1 | Content from cell 2
-Content in the first column | Content in the second column
+| First Header | Second Header |
+| ------------ | ------------- |
+| Content from cell 1 | Content from cell 2 |
+| Content in the first column | Content in the second column |
 ```
 
-First Header | Second Header
------------- | -------------
-Content from cell 1 | Content from cell 2
-Content in the first column | Content in the second column
+| First Header | Second Header |
+| ------------ | ------------- |
+| Content from cell 1 | Content from cell 2 |
+| Content in the first column | Content in the second column |

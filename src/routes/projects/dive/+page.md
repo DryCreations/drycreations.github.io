@@ -1,5 +1,5 @@
 ---
-layout: project
+template: project
 title: "Dive"
 kind: "Games"
 order: 2

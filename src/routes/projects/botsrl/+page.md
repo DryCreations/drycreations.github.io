@@ -1,5 +1,5 @@
 ---
-layout: project
+template: project
 title: "BotsRL"
 kind: "Games"
 order: 3

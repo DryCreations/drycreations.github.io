@@ -1,5 +1,5 @@
 ---
-layout: project
+template: project
 title: "screenshot-workflow"
 kind: "Tools"
 order: 11

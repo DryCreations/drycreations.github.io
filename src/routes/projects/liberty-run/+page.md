@@ -1,5 +1,5 @@
 ---
-layout: project
+template: project
 title: "Liberty Run"
 kind: "Games"
 order: 1

@@ -1,21 +1,24 @@
 <script>
-	// Layout for every project page (src/routes/projects/<name>/+page.md with `layout: project`).
-	// Like Post.svelte, it takes the frontmatter as props, so it uses `export let` and <slot />.
+	// Template for every project page (src/routes/projects/<name>/+page.md with `template: project`).
 	import { base } from '#lib/base.js';
 	import { page } from '$app/state';
 	import { site } from '#lib/site.js';
 	import PostList from '#lib/PostList.svelte';
 
-	export let title;
-	export let kind = '';
-	export let status = '';
-	export let blurb = '';
-	export let links = [];
-	export let cover = undefined;
-	export let shots = [];
+	// mdsvex passes each frontmatter field as a prop, and the page body as `children`.
+	let {
+		children,
+		title,
+		kind = '',
+		status = '',
+		blurb = '',
+		links = [],
+		cover = undefined,
+		shots = []
+	} = $props();
 
 	// Posts tagged with this project come from src/routes/projects/+layout.server.js.
-	const { related = [] } = page.data;
+	const { related = [] } = $derived(page.data);
 	const link = (href) => (href.startsWith('/') ? base + href : href);
 	const small = (src) => base + src.replace('.webp', '-800.webp');
 </script>
@@ -38,16 +41,16 @@
 		{#if links.length}
 			<p class="links">
 				{#each links as item, i}
-					<a class="btn" class:btn-primary={i === 0} href={link(item.href)} rel="noopener"
-						>{item.label}</a
-					>
+					<a class="btn" class:btn-primary={i === 0} href={link(item.href)} rel="noopener">
+						{item.label}
+					</a>
 				{/each}
 			</p>
 		{/if}
 	</header>
 
 	<div class="prose">
-		<slot />
+		{@render children?.()}
 	</div>
 
 	{#if shots.length}

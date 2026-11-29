@@ -1,5 +1,5 @@
 ---
-layout: project
+template: project
 title: "Manga Reader"
 kind: "Tools"
 order: 10

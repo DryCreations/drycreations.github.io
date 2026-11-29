@@ -31,8 +31,9 @@ That creates `src/routes/blog/my-post-title/+page.md`. Fill in the frontmatter a
 | `image`, `imageAlt` | Optional cover image, a path under `static/` such as `/blog/my-post-title/cover.jpg` |
 
 - Images for a post go in `static/blog/<post-folder>/` and are linked as `/blog/<post-folder>/name.jpg`.
-- Posts are Markdown with Svelte allowed (MDsveX), so a post can import and use components.
-- In post text, write `&#123;` and `&#125;` for literal curly braces outside code blocks.
+- Posts are Markdown with Svelte allowed (mdsvex 1), so a post can import and use components.
+- mdsvex 1 has its own Markdown flavour: `*bold*` uses one asterisk and `_italic_` uses underscores; a line break is a backslash at the end of the line; tables need their outer `|` bars.
+- Write `\{` for a literal curly brace outside code, since braces are Svelte expressions.
 
 ## Add a project
 
@@ -40,7 +41,7 @@ That creates `src/routes/blog/my-post-title/+page.md`. Fill in the frontmatter a
 npm run new-project -- "My project"
 ```
 
-That creates `src/routes/projects/my-project/+page.md`. Projects work like posts: one folder each, frontmatter on top, optional Markdown below, images in `static/projects/<folder>/`.
+That creates `src/routes/projects/my-project/+page.md`. Projects work like posts: one folder each, frontmatter on top (with `template: project`), optional Markdown below, images in `static/projects/<folder>/`.
 
 | Field    | What it is                                                                                |
 | -------- | ----------------------------------------------------------------------------------------- |

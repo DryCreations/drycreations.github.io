@@ -19,9 +19,9 @@
 		</a>
 		<nav aria-label="Main">
 			{#each nav as link}
-				<a href={base + link.href} aria-current={current(link.href) ? 'page' : undefined}
-					>{link.label}</a
-				>
+				<a href={base + link.href} aria-current={current(link.href) ? 'page' : undefined}>
+					{link.label}
+				</a>
 			{/each}
 			<button onclick={toggleTheme} aria-label="Switch between light and dark">
 				{theme.value === 'dark' ? 'Light' : 'Dark'}

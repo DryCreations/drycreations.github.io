@@ -1,5 +1,5 @@
 ---
-layout: project
+template: project
 title: "Camp Relay Map"
 kind: "Tools"
 order: 9

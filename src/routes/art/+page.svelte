@@ -53,8 +53,9 @@
 	<div class="caption">
 		<p>
 			<span class="label">{current.name}</span>
-			<span class="small muted">No. {current.number}{current.year ? ` · ${current.year}` : ''}</span
-			>
+			<span class="small muted">
+				No. {current.number}{current.year ? ` · ${current.year}` : ''}
+			</span>
 			{#if current.note}<br />{current.note}{/if}
 			{#if current.post}<br /><a href={base + current.post}>Read about it</a>{/if}
 		</p>

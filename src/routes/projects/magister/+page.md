@@ -1,5 +1,5 @@
 ---
-layout: project
+template: project
 title: "magister"
 kind: "Teaching"
 order: 7

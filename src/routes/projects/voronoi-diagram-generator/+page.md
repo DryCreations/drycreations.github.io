@@ -1,5 +1,5 @@
 ---
-layout: project
+template: project
 title: "Voronoi diagram generator"
 kind: "Generative art"
 order: 4

@@ -49,8 +49,10 @@
 				class="tag"
 				class:tag-violet={tag === name}
 				aria-pressed={tag === name}
-				onclick={() => (tag = tag === name ? '' : name)}>{name}</button
+				onclick={() => (tag = tag === name ? '' : name)}
 			>
+				{name}
+			</button>
 		{/each}
 	</div>
 </div>
