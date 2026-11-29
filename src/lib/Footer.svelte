@@ -1,0 +1,61 @@
+<script>
+	import { base } from '$app/paths';
+	import { elsewhere, site } from '$lib/site.js';
+	import Sketch from '$lib/Sketch.svelte';
+</script>
+
+<footer>
+	<!-- A generative sketch grows along the bottom of every page, where the old blog had a drawing. -->
+	<Sketch />
+	<div class="container bar">
+		<div class="maker">
+			<img src="{base}/brand/drycreations-avatar.svg" alt="" width="40" height="40" />
+			<p class="small muted">
+				© {new Date().getFullYear()}
+				{site.person}<br />Built with SvelteKit and MDsveX
+			</p>
+		</div>
+		<ul>
+			{#each elsewhere as link}
+				<li><a href={link.href} rel="me noopener">{link.label}</a></li>
+			{/each}
+			<li><a href="{base}/rss.xml">RSS</a></li>
+		</ul>
+	</div>
+</footer>
+
+<style>
+	footer {
+		background: var(--bg-000);
+	}
+	.bar {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--space-4) var(--space-6);
+		padding-block: var(--space-6);
+	}
+	.maker {
+		display: flex;
+		align-items: center;
+		gap: var(--space-3);
+	}
+	.maker p {
+		margin: 0;
+	}
+	ul {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-4);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	a {
+		font-family: var(--font-typewriter);
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+		color: var(--ink);
+	}
+</style>

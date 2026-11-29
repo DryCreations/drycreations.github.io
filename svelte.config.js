@@ -1,41 +1,24 @@
 import adapter from '@sveltejs/adapter-static';
 import { mdsvex } from 'mdsvex';
-import { buildSketches } from './src/lib/build-sketches.js';
+import path from 'node:path';
+
+// mdsvex needs an absolute path with forward slashes, on Windows too.
+const postLayout = path.resolve('src/lib/Post.svelte').split(path.sep).join('/');
 
 /** @type {import('@sveltejs/kit').Config} */
 const config = {
-	extensions: ['.svelte', '.svx', '.md'],
+	extensions: ['.svelte', '.md'],
 	kit: {
-		adapter: adapter({
-			pages: 'build',
-			assets: 'build',
-			fallback: null,
-			precompress: false,
-			strict: true,
-			onStart: () => {
-				buildSketches();
-			}
-		}),
-		paths: {
-			base: process.env.NODE_ENV === 'development' ? '' : process.env.BASE_PATH || ''
-		},
-		prerender: {
-			handleHttpError: ({ path, referrer, message }) => {
-				if (message.includes('does not begin with `base`')) {
-					return;
-				}
-				throw new Error(message);
-			},
-			entries: ['*'],  // Simplified to prerender everything
-			handleMissingId: 'ignore'
-		}
+		adapter: adapter({ fallback: '404.html' }),
+		// A user site (drycreations.github.io) is served from the root, so BASE_PATH stays empty.
+		// relative: false keeps links as plain /blog/ paths, which the header compares against.
+		paths: { base: process.env.BASE_PATH || '', relative: false }
 	},
 	preprocess: [
 		mdsvex({
 			extension: '.md',
-			layout: {
-				_: 'src/routes/blog/_post.svelte'
-			}
+			// Every Markdown page under src/routes/blog is a post and gets this layout.
+			layout: { _: postLayout }
 		})
 	]
 };

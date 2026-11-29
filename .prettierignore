@@ -2,3 +2,7 @@
 package-lock.json
 pnpm-lock.yaml
 yarn.lock
+
+# Migrated posts keep their original text, and the Voronoi sketch is copied as-is
+src/routes/blog/*/+page.md
+static/
