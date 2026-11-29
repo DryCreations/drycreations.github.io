@@ -13,7 +13,7 @@
 	<meta name="description" content={site.description} />
 </svelte:head>
 
-<!-- A live sketch grows behind the introduction. The text sits on its own plain panel. -->
+<!-- A live sketch grows across the full width behind the introduction, which sits on its own panel. -->
 <section class="hero">
 	<Sketch sketch={branches} options={{ seeds: 6, speed: 2 }} fill />
 	<div class="intro">
@@ -35,13 +35,16 @@
 <p><a class="more" href="{base}/blog/">All posts →</a></p>
 
 <style>
+	/* Full-bleed band: it breaks out of the page column to the edges of the window. */
 	.hero {
 		position: relative;
 		display: grid;
 		place-items: center;
 		min-height: 460px;
+		margin-inline: calc(50% - 50vw);
+		margin-top: calc(-1 * var(--space-8));
 		padding: var(--space-8) var(--space-4);
-		border: var(--stroke-frame) solid var(--ink);
+		border-bottom: var(--stroke-frame) solid var(--ink);
 		background: var(--bg-000);
 	}
 	.intro {

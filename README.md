@@ -66,7 +66,7 @@ Posts can use these by importing them in a `<script>` block at the top of the Ma
 
 Give widgets a `ratio` (width / height) so their space is reserved before they load.
 
-Optional frontmatter: `sketch` (a name from `src/lib/sketches/index.js`, shown as a banner when the post has no cover image), `original` (where a post first appeared; also sets the canonical link) and `also` (another place it is published).
+Optional frontmatter: `original` (where a post first appeared; also sets the canonical link) and `also` (another place it is published).
 
 ## Change other things
 

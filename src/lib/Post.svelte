@@ -5,8 +5,6 @@
 	import { page } from '$app/state';
 	import { site } from '#lib/site.js';
 	import { formatDate } from '#lib/date.js';
-	import Sketch from '#lib/Sketch.svelte';
-	import { sketches } from '#lib/sketches/index.js';
 
 	// mdsvex passes each frontmatter field as a prop, and the page body as `children`.
 	let {
@@ -21,8 +19,7 @@
 		imageWidth = undefined,
 		imageHeight = undefined,
 		original = '',
-		also = '',
-		sketch = ''
+		also = ''
 	} = $props();
 
 	// Reading time and neighbours come from src/routes/blog/+layout.server.js.
@@ -74,10 +71,6 @@
 			height={imageHeight}
 			fetchpriority="high"
 		/>
-	{/if}
-
-	{#if !image && sketches[sketch]}
-		<div class="banner"><Sketch sketch={sketches[sketch]} height={220} /></div>
 	{/if}
 
 	<div class="columns">

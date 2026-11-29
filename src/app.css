@@ -94,6 +94,7 @@
 }
 html {
 	-webkit-text-size-adjust: 100%;
+	overflow-x: clip; /* the home hero is exactly as wide as the window */
 }
 body {
 	margin: 0;
@@ -253,13 +254,6 @@ main {
 	display: flex;
 	flex-wrap: wrap;
 	gap: var(--space-2);
-}
-
-.post .banner {
-	height: 220px;
-	margin-bottom: var(--space-8);
-	border: var(--stroke-frame) solid var(--ink);
-	background: var(--bg-000);
 }
 
 /* Post page: body, a reserved side column for the contents list, and neighbours */
@@ -601,4 +595,26 @@ dialog .caption p {
 dialog .controls {
 	display: flex;
 	gap: var(--space-2);
+}
+
+/* Pattern tiles: tone-on-tone brand patterns, used as the cover of a project that has no image. */
+.pattern {
+	position: relative;
+	background: var(--bg-000);
+}
+.pattern::before {
+	content: '';
+	position: absolute;
+	inset: 0;
+	background: var(--ink-muted);
+	opacity: 0.35;
+	-webkit-mask: var(--mask) 0 0 / 32px 32px;
+	mask: var(--mask) 0 0 / 32px 32px;
+	--mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Cpath d='M9 6h6a10 10 0 0 1 0 20H9z'/%3E%3C/svg%3E");
+}
+.pattern-lids::before {
+	--mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Cpath d='M6 12h20a10 10 0 0 1-20 0z'/%3E%3C/svg%3E");
+}
+.pattern-hatch::before {
+	--mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Cpath d='M-4 20L20-4M12 36L36 12M-4 36L36-4' stroke='%23000' stroke-width='3'/%3E%3C/svg%3E");
 }

@@ -4,6 +4,7 @@
 
 	let { data } = $props();
 	// Groups appear in the order their kind first shows up (projects are sorted by `order`).
+	const patterns = ['', 'pattern-lids', 'pattern-hatch'];
 	const kinds = $derived([...new Set(data.projects.map((p) => p.kind))]);
 </script>
 
@@ -21,11 +22,15 @@
 			<a class="card" href={base + project.href}>
 				{#if project.cover}
 					<img
+						class="cover"
 						src={base + project.cover.src.replace('.webp', '-800.webp')}
 						alt=""
 						width={project.cover.width}
 						height={project.cover.height}
 					/>
+				{:else}
+					<!-- no image yet: one of the three brand patterns stands in, picked by position -->
+					<span class="cover pattern {patterns[project.order % patterns.length]}"></span>
 				{/if}
 				<span class="body">
 					{#if project.status}<span class="tag">{project.status}</span>{/if}
@@ -53,9 +58,11 @@
 	.card:hover {
 		box-shadow: var(--shadow-print);
 	}
-	.card img {
+	.cover {
 		display: block;
 		width: 100%;
+		aspect-ratio: 16 / 9;
+		object-fit: cover;
 		border-bottom: var(--stroke-frame) solid var(--ink);
 	}
 	.body {

@@ -31,6 +31,9 @@
 </header>
 
 <style>
+	header {
+		border-bottom: var(--stroke-frame) solid var(--ink);
+	}
 	.bar {
 		display: flex;
 		flex-wrap: wrap;

@@ -4,7 +4,6 @@ date: "2021-05-14"
 author: "Hayden Mankin"
 categories: ["Blog Features"]
 excerpt: "A collection of live code editors in different languages."
-sketch: "automata"
 ---
 
 <script>

@@ -1,6 +1,5 @@
 // The site's background sketches, by name. To add one: write src/lib/sketches/<name>.js exporting a
-// function (p, el, options) that draws into `el` with the theme's colours, then list it here.
-// A post can ask for one with `sketch: "<name>"` in its frontmatter; it shows as a banner.
+// function (s, options) that returns { fps, draw } (see runtime.js), then list it here.
 import { automata } from './automata.js';
 import { branches } from './branches.js';
 import { polygons } from './polygons.js';
