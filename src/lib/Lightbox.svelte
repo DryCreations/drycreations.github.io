@@ -4,7 +4,9 @@
 	// images, instead of leaving the page. Lives in the layout, so pages need nothing extra.
 	import { afterNavigate } from '$app/navigation';
 
-	const SELECTOR = 'main .prose img, main .cover, main .shots img';
+	// Only a post's own cover, pictures in its body and project screenshots. Not the cover on a
+	// project card, which is a link to that project's page.
+	const SELECTOR = 'main .prose img, main .post > .cover, main .shots img';
 	let dialog;
 	let images = $state([]);
 	let index = $state(0);

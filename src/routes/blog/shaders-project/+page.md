@@ -5,6 +5,7 @@ author: "Hayden Mankin"
 categories: ["C/C++", "Project", "School", "Computer Science"]
 excerpt: "Using OpenGL and GLSL shaders to implement phongs illumination model, ray cast shadows, and a multistep rendering process for mirrors."
 image: "/blog/shaders-project/f196cd2d88.png"
+thumb: "/blog/shaders-project/thumb.webp"
 imageWidth: 1093
 imageHeight: 877
 imageAlt: "Architectural Model"

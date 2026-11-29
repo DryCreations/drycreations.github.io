@@ -5,6 +5,7 @@ author: "Hayden Mankin"
 categories: ["Miscellaneous"]
 excerpt: "Welcome to my blog! This post should introduce you to who I am and what this blog is for."
 image: "/blog/hello-world/0a2fdc2bbd.jpg"
+thumb: "/blog/hello-world/thumb.webp"
 imageWidth: 1280
 imageHeight: 960
 imageAlt: "Author Photo"

@@ -5,6 +5,7 @@ author: "Hayden Mankin"
 categories: ["Project", "HTML/CSS", "Javascript", "Web Development"]
 excerpt: "Uses the trace.moe api to build a search engine for finding what anime is in a screenshot."
 image: "/blog/anime-search/e8b579440d.webp"
+thumb: "/blog/anime-search/thumb.webp"
 imageWidth: 1600
 imageHeight: 1033
 imageAlt: "Anime Search Screenshot"

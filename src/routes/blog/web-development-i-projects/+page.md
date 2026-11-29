@@ -5,6 +5,7 @@ author: "Hayden Mankin"
 categories: ["Project", "School", "HTML/CSS", "Web Development"]
 excerpt: "A summary of the projects I did in Web Development I."
 image: "/blog/web-development-i-projects/3346d46175.webp"
+thumb: "/blog/web-development-i-projects/thumb.webp"
 imageWidth: 1600
 imageHeight: 964
 imageAlt: "Screenshot of Hunter x Hunter Website"

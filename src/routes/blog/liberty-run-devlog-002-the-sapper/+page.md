@@ -6,6 +6,7 @@ categories: ["Liberty Run", "Devlog"]
 excerpt: ""
 original: "https://drycreations.itch.io/liberty-run/devlog/1789909/devlog-002-the-sapper"
 image: "/blog/liberty-run-devlog-002-the-sapper/01.webp"
+thumb: "/blog/liberty-run-devlog-002-the-sapper/thumb.webp"
 imageWidth: 1280
 imageHeight: 720
 imageAlt: "The New Run screen with The Sapper picked"

@@ -5,6 +5,7 @@ author: "Hayden Mankin"
 categories: ["School"]
 excerpt: "A summary of the courses I have taken at university, and the projects I have done in them."
 image: "/blog/university-courses/786720bc04.jpg"
+thumb: "/blog/university-courses/thumb.webp"
 imageWidth: 1200
 imageHeight: 350
 imageAlt: "Wright State University - Main Campus"

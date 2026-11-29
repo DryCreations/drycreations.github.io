@@ -6,6 +6,7 @@ categories: ["Liberty Run", "Devlog"]
 excerpt: ""
 original: "https://drycreations.itch.io/liberty-run/devlog/1733959/devlog-000-hello-world"
 image: "/blog/liberty-run-devlog-000-hello-world/01.webp"
+thumb: "/blog/liberty-run-devlog-000-hello-world/thumb.webp"
 imageWidth: 1920
 imageHeight: 1080
 imageAlt: "Your bag on the run map"

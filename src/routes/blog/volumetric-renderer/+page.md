@@ -5,6 +5,7 @@ author: "Hayden Mankin"
 categories: ["C/C++", "School", "Project", "Computer Science"]
 excerpt: "Using OpenGL to render a volumetric model"
 image: "/blog/volumetric-renderer/b2e33aba75.webp"
+thumb: "/blog/volumetric-renderer/thumb.webp"
 imageWidth: 797
 imageHeight: 791
 imageAlt: "Heart"

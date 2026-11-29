@@ -6,6 +6,7 @@ categories: ["Liberty Run", "Devlog"]
 excerpt: ""
 original: "https://drycreations.itch.io/liberty-run/devlog/1774143/devlog-001-stone-abilties"
 image: "/blog/liberty-run-devlog-001-stone-abilities/01.webp"
+thumb: "/blog/liberty-run-devlog-001-stone-abilities/thumb.webp"
 imageWidth: 1280
 imageHeight: 720
 imageAlt: "A black pair on its last liberty, a Bolster Stone in hand"

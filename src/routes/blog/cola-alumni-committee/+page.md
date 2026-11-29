@@ -5,6 +5,7 @@ author: "Hayden Mankin"
 categories: ["Education", "Project"]
 excerpt: "A summary of some of the work I have done with the Central Ohio Leadership Academy."
 image: "/blog/cola-alumni-committee/24366dd164.webp"
+thumb: "/blog/cola-alumni-committee/thumb.webp"
 imageWidth: 1600
 imageHeight: 1066
 imageAlt: "COLA Class of 2019"
