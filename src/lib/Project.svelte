@@ -1,10 +1,10 @@
 <script>
 	// Layout for every project page (src/routes/projects/<name>/+page.md with `layout: project`).
 	// Like Post.svelte, it takes the frontmatter as props, so it uses `export let` and <slot />.
-	import { base } from '$app/paths';
+	import { base } from '#lib/base.js';
 	import { page } from '$app/state';
-	import { site } from '$lib/site.js';
-	import PostList from '$lib/PostList.svelte';
+	import { site } from '#lib/site.js';
+	import PostList from '#lib/PostList.svelte';
 
 	export let title;
 	export let kind = '';

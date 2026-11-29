@@ -1,5 +1,5 @@
 <script>
-	import { site } from '$lib/site.js';
+	import { site } from '#lib/site.js';
 
 	// Any image dropped into src/lib/photos shows up here, listed by file name, last first.
 	const files = import.meta.glob('/src/lib/photos/*.{jpg,jpeg,png,webp,avif}', {

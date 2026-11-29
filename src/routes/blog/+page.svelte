@@ -1,7 +1,7 @@
 <script>
 	import { onMount } from 'svelte';
-	import { site } from '$lib/site.js';
-	import PostList from '$lib/PostList.svelte';
+	import { site } from '#lib/site.js';
+	import PostList from '#lib/PostList.svelte';
 
 	let { data } = $props();
 	let query = $state('');

@@ -1,5 +1,5 @@
-import { posts } from '$lib/server/posts.js';
-import { site } from '$lib/site.js';
+import { posts } from '#lib/server/posts.js';
+import { site } from '#lib/site.js';
 
 export const prerender = true;
 

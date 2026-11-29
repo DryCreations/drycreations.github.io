@@ -1,6 +1,6 @@
 <script>
-	import { base } from '$app/paths';
-	import { formatDate } from '$lib/date.js';
+	import { base } from '#lib/base.js';
+	import { formatDate } from '#lib/date.js';
 
 	let { posts } = $props();
 </script>

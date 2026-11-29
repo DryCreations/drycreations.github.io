@@ -1,9 +1,9 @@
 <script>
 	import { onMount } from 'svelte';
-	import { base } from '$app/paths';
+	import { base } from '#lib/base.js';
 	import { page } from '$app/state';
-	import { nav, site } from '$lib/site.js';
-	import { initTheme, theme, toggleTheme } from '$lib/theme.svelte.js';
+	import { nav, site } from '#lib/site.js';
+	import { initTheme, theme, toggleTheme } from '#lib/theme.svelte.js';
 
 	onMount(initTheme);
 

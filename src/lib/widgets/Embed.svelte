@@ -2,7 +2,7 @@
 	// Embeds a standalone page (a sketch, a tool, a game build) inside a post:
 	//   <Embed src="/sketches/voronoi/index.html" title="Voronoi diagram generator" ratio={4 / 3} />
 	// Nothing loads until the reader presses the button, so posts stay fast.
-	import { base } from '$app/paths';
+	import { base } from '#lib/base.js';
 
 	let { src, title, ratio = 16 / 9 } = $props();
 	let open = $state(false);

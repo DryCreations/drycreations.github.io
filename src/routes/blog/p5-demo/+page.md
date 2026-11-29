@@ -7,7 +7,7 @@ excerpt: "A demo of p5 js embedded in a blog post."
 ---
 
 <script>
-	import P5Canvas from "$lib/widgets/P5Canvas.svelte";
+	import P5Canvas from "#lib/widgets/P5Canvas.svelte";
 
     let sketch1 = {
         width: 50,
@@ -84,7 +84,7 @@ Now we can easily add sketches to our blog post:
 
 ```svelte
 <script>
-	import P5Canvas from "$lib/Components/P5Canvas.svelte";
+	import P5Canvas from "#lib/Components/P5Canvas.svelte";
 
     let sketch1 = {
         width: 50,

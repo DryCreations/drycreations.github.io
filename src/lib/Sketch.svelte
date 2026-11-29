@@ -2,8 +2,8 @@
 	// Runs one of the site's sketches (src/lib/sketches) in a box of fixed size.
 	// It stays still for visitors who ask for reduced motion, and restarts when the theme
 	// changes so it picks up the new colours.
-	import { run } from '$lib/sketches/runtime.js';
-	import { theme } from '$lib/theme.svelte.js';
+	import { run } from '#lib/sketches/runtime.js';
+	import { theme } from '#lib/theme.svelte.js';
 
 	let { sketch, options = {}, height = 180, fill = false } = $props();
 	let el;

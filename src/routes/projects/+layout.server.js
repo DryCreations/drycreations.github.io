@@ -1,5 +1,5 @@
-import { posts } from '$lib/server/posts.js';
-import { projects } from '$lib/server/projects.js';
+import { posts } from '#lib/server/posts.js';
+import { projects } from '#lib/server/projects.js';
 
 // For a project page: the posts tagged with it (its `tag`, or its title if it has none).
 export function load({ url }) {

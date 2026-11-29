@@ -1,5 +1,5 @@
 <script>
-	import { about, site } from '$lib/site.js';
+	import { about, site } from '#lib/site.js';
 </script>
 
 <svelte:head>

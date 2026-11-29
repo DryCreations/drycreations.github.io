@@ -9,7 +9,7 @@ cover: {"src": "/projects/voronoi-diagram-generator/cover.webp", "alt": "", "wid
 ---
 
 <script>
-	import Embed from '$lib/widgets/Embed.svelte';
+	import Embed from '#lib/widgets/Embed.svelte';
 </script>
 
 <Embed src="/sketches/voronoi/index.html" title="Voronoi diagram generator" ratio={4 / 3} />

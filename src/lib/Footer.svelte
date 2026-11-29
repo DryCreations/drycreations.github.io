@@ -1,9 +1,9 @@
 <script>
-	import { base } from '$app/paths';
+	import { base } from '#lib/base.js';
 	import { page } from '$app/state';
-	import { elsewhere, site } from '$lib/site.js';
-	import Sketch from '$lib/Sketch.svelte';
-	import { sketchFor } from '$lib/sketches/index.js';
+	import { elsewhere, site } from '#lib/site.js';
+	import Sketch from '#lib/Sketch.svelte';
+	import { sketchFor } from '#lib/sketches/index.js';
 </script>
 
 <footer>

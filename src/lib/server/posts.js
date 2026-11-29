@@ -1,4 +1,4 @@
-import { published } from '$lib/site.js';
+import { published } from '#lib/site.js';
 
 // Every folder under src/routes/blog with a +page.md is a post. Its frontmatter is the metadata.
 // This runs at build time only (it is under lib/server), so visitors never download every post to see a list.

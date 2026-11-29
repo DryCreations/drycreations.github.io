@@ -1,9 +1,9 @@
 <script>
-	import { base } from '$app/paths';
-	import { home, site } from '$lib/site.js';
-	import PostList from '$lib/PostList.svelte';
-	import Sketch from '$lib/Sketch.svelte';
-	import { branches } from '$lib/sketches/branches.js';
+	import { base } from '#lib/base.js';
+	import { home, site } from '#lib/site.js';
+	import PostList from '#lib/PostList.svelte';
+	import Sketch from '#lib/Sketch.svelte';
+	import { branches } from '#lib/sketches/branches.js';
 
 	let { data } = $props();
 </script>

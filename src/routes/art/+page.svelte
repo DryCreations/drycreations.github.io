@@ -1,7 +1,7 @@
 <script>
-	import { base } from '$app/paths';
-	import { site } from '$lib/site.js';
-	import { art } from '$lib/art.js';
+	import { base } from '#lib/base.js';
+	import { site } from '#lib/site.js';
+	import { art } from '#lib/art.js';
 
 	const pieces = art.map((piece, i) => ({
 		...piece,

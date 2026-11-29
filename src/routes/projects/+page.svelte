@@ -1,6 +1,6 @@
 <script>
-	import { base } from '$app/paths';
-	import { site } from '$lib/site.js';
+	import { base } from '#lib/base.js';
+	import { site } from '#lib/site.js';
 
 	let { data } = $props();
 	// Groups appear in the order their kind first shows up (projects are sorted by `order`).

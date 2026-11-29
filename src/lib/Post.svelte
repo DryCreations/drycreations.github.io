@@ -2,12 +2,12 @@
 	// Layout for every Markdown post. mdsvex passes the frontmatter in as props,
 	// which is why this file uses `export let` and <slot /> instead of runes.
 	import { onMount } from 'svelte';
-	import { base } from '$app/paths';
+	import { base } from '#lib/base.js';
 	import { page } from '$app/state';
-	import { site } from '$lib/site.js';
-	import { formatDate } from '$lib/date.js';
-	import Sketch from '$lib/Sketch.svelte';
-	import { sketches } from '$lib/sketches/index.js';
+	import { site } from '#lib/site.js';
+	import { formatDate } from '#lib/date.js';
+	import Sketch from '#lib/Sketch.svelte';
+	import { sketches } from '#lib/sketches/index.js';
 
 	export let title;
 	export let date;

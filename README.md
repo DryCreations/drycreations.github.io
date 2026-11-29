@@ -2,9 +2,11 @@
 
 Hayden Mankin's personal site and blog: https://drycreations.github.io
 
-SvelteKit, built as a static site and deployed to GitHub Pages on every push to `main`.
+SvelteKit 3 and Vite 8, built as a static site and deployed to GitHub Pages on every push to `main`.
 
 ## Run it
+
+Needs Node 22.17 or newer (the repo's `.node-version` asks for 24; `fnm use` or `nvm use 24` picks it up).
 
 ```bash
 npm install
@@ -57,9 +59,9 @@ Posts can use these by importing them in a `<script>` block at the top of the Ma
 
 | Widget       | Import                           | What it does                                                                                                                                                              |
 | ------------ | -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `P5Canvas`   | `$lib/widgets/P5Canvas.svelte`   | A p5 sketch inline. Props: `id`, `sketch`, `ratio`                                                                                                                        |
-| `Playground` | `$lib/widgets/Playground.svelte` | A p5 sketch with sliders, checkboxes and colour pickers, plus Restart and Save PNG. Props: `sketch`, `controls`, `title`, `ratio`. The file has a full example at the top |
-| `Embed`      | `$lib/widgets/Embed.svelte`      | A standalone page (a sketch or tool under `static/`, or another site) that loads when the reader presses Run. Props: `src`, `title`, `ratio`                              |
+| `P5Canvas`   | `#lib/widgets/P5Canvas.svelte`   | A p5 sketch inline. Props: `id`, `sketch`, `ratio`                                                                                                                        |
+| `Playground` | `#lib/widgets/Playground.svelte` | A p5 sketch with sliders, checkboxes and colour pickers, plus Restart and Save PNG. Props: `sketch`, `controls`, `title`, `ratio`. The file has a full example at the top |
+| `Embed`      | `#lib/widgets/Embed.svelte`      | A standalone page (a sketch or tool under `static/`, or another site) that loads when the reader presses Run. Props: `src`, `title`, `ratio`                              |
 
 Give widgets a `ratio` (width / height) so their space is reserved before they load.
 

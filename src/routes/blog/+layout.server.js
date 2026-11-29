@@ -1,4 +1,4 @@
-import { posts } from '$lib/server/posts.js';
+import { posts } from '#lib/server/posts.js';
 
 // For a post page: its reading time and the posts on either side of it.
 export function load({ url }) {

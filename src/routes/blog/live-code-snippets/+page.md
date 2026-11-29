@@ -8,7 +8,7 @@ sketch: "automata"
 ---
 
 <script>
-	import LiveCode from '$lib/widgets/LiveCode.svelte';
+	import LiveCode from '#lib/widgets/LiveCode.svelte';
 </script>
 
 <LiveCode />
