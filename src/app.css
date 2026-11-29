@@ -2,6 +2,8 @@
    https://claude.ai/artifact/1WvUMVXnjuJartVqq91iQK
    Layout: a centred column with a plain header and footer, like the old svelte-kit-blog. */
 
+/* The fonts are preloaded and swap in when ready. Each fallback below is a system font of nearly
+   the same width (Arial Black, Courier New), so text keeps its line breaks when the swap happens. */
 @font-face {
 	font-family: 'Bowlby One';
 	src: url('/fonts/BowlbyOne-Regular.woff2') format('woff2');
@@ -16,8 +18,15 @@
 	font-family: 'JetBrains Mono';
 	src: url('/fonts/JetBrainsMono-Variable.woff2') format('woff2');
 	font-weight: 100 800;
-	/* body text: if this is slow to arrive on a first visit, keep the fallback rather than reflow */
-	font-display: optional;
+	font-display: swap;
+}
+
+/* A stand-in for Special Elite while it loads: Courier New scaled to the same width,
+   so labels and tag rows wrap the same way before and after. */
+@font-face {
+	font-family: 'Special Elite Fallback';
+	src: local('Courier New');
+	size-adjust: 97%;
 }
 
 :root {
@@ -36,8 +45,8 @@
 
 	/* Arial Black first: it is almost exactly as wide as Bowlby One, so titles don't re-wrap when the font loads */
 	--font-display: 'Bowlby One', 'Arial Black', Impact, sans-serif;
-	--font-typewriter: 'Special Elite', 'Courier New', Courier, monospace;
-	--font-mono: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
+	--font-typewriter: 'Special Elite', 'Special Elite Fallback', 'Courier New', Courier, monospace;
+	--font-mono: 'JetBrains Mono', 'Courier New', ui-monospace, Menlo, Consolas, monospace;
 
 	--space-1: 4px;
 	--space-2: 8px;

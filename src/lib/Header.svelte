@@ -41,8 +41,8 @@
 	}
 	.logo img {
 		display: block;
+		width: 209px;
 		height: 48px;
-		width: auto;
 	}
 	nav {
 		display: flex;
