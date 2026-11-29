@@ -6,6 +6,8 @@
 	import { page } from '$app/state';
 	import { site } from '$lib/site.js';
 	import { formatDate } from '$lib/date.js';
+	import Sketch from '$lib/Sketch.svelte';
+	import { sketches } from '$lib/sketches/index.js';
 
 	export let title;
 	export let date;
@@ -18,6 +20,7 @@
 	export let imageHeight = undefined;
 	export let original = ''; // where the post first appeared
 	export let also = ''; // another place it is published
+	export let sketch = ''; // name of a sketch from src/lib/sketches to show as a banner
 
 	// Reading time and neighbours come from src/routes/blog/+layout.server.js.
 	const { minutes, newer, older } = page.data;
@@ -61,6 +64,10 @@
 
 	{#if image}
 		<img class="cover" src={base + image} alt={imageAlt} width={imageWidth} height={imageHeight} />
+	{/if}
+
+	{#if !image && sketches[sketch]}
+		<div class="banner"><Sketch sketch={sketches[sketch]} height={220} /></div>
 	{/if}
 
 	<div class="columns">

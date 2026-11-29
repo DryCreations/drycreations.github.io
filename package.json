@@ -8,9 +8,10 @@
 		"build": "vite build",
 		"preview": "vite preview",
 		"prepare": "svelte-kit sync || echo ''",
-		"new-post": "node tools/new-post.js",
+		"new-post": "node tools/new.js post",
 		"format": "prettier --write .",
-		"lint": "prettier --check . && eslint ."
+		"lint": "prettier --check . && eslint .",
+		"new-project": "node tools/new.js project"
 	},
 	"devDependencies": {
 		"@eslint/compat": "^1.2.5",

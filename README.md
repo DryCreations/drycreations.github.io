@@ -32,6 +32,25 @@ That creates `src/routes/blog/my-post-title/+page.md`. Fill in the frontmatter a
 - Posts are Markdown with Svelte allowed (MDsveX), so a post can import and use components.
 - In post text, write `&#123;` and `&#125;` for literal curly braces outside code blocks.
 
+## Add a project
+
+```bash
+npm run new-project -- "My project"
+```
+
+That creates `src/routes/projects/my-project/+page.md`. Projects work like posts: one folder each, frontmatter on top, optional Markdown below, images in `static/projects/<folder>/`.
+
+| Field    | What it is                                                                                |
+| -------- | ----------------------------------------------------------------------------------------- |
+| `kind`   | The group it is listed under (Games, Generative art, Teaching, Tools, or a new one)       |
+| `order`  | Position in the list, lowest first                                                        |
+| `blurb`  | One sentence                                                                              |
+| `status` | Optional label such as "Demo out"                                                         |
+| `links`  | List of `{ "label": "...", "href": "..." }`; the first is the main button                 |
+| `cover`  | Optional `{ "src", "alt", "width", "height" }`, shown on the list and in link previews    |
+| `shots`  | Optional list of screenshots in the same shape as `cover`                                 |
+| `tag`    | Optional. Posts with this category are listed on the project page (defaults to the title) |
+
 ## Widgets in posts
 
 Posts can use these by importing them in a `<script>` block at the top of the Markdown file.
@@ -44,13 +63,13 @@ Posts can use these by importing them in a `<script>` block at the top of the Ma
 
 Give widgets a `ratio` (width / height) so their space is reserved before they load.
 
-Optional frontmatter: `original` (where a post first appeared; also sets the canonical link) and `also` (another place it is published).
+Optional frontmatter: `sketch` (a name from `src/lib/sketches/index.js`, shown as a banner when the post has no cover image), `original` (where a post first appeared; also sets the canonical link) and `also` (another place it is published).
 
 ## Change other things
 
 | What                                                 | Where                                                                                                   |
 | ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
-| Bio, about text, navigation, links, project list     | `src/lib/site.js`                                                                                       |
+| Bio, about text, navigation, links                   | `src/lib/site.js`                                                                                       |
 | Writing published elsewhere (shown in the blog list) | `published` in `src/lib/site.js`                                                                        |
 | Gallery pieces                                       | `src/lib/art.js` (title, year, note, linked post); images in `static/art/thumb/` and `static/art/full/` |
 | Photos                                               | drop files in `src/lib/photos/`                                                                         |

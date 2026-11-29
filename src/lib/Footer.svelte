@@ -3,21 +3,14 @@
 	import { page } from '$app/state';
 	import { elsewhere, site } from '$lib/site.js';
 	import Sketch from '$lib/Sketch.svelte';
-	import { automata } from '$lib/sketches/automata.js';
-	import { branches } from '$lib/sketches/branches.js';
-	import { polygons } from '$lib/sketches/polygons.js';
-
-	// Each page gets one of the sketches, picked from its address like the old site did.
-	const sketches = [automata, polygons, branches];
-	const pick = (path) =>
-		sketches[[...path].reduce((sum, c) => sum + c.charCodeAt(0), 0) % sketches.length];
+	import { sketchFor } from '$lib/sketches/index.js';
 </script>
 
 <footer>
 	<!-- A generative sketch runs along the bottom of every page, as on the previous site. -->
 	<div class="strip">
 		{#key page.url.pathname}
-			<Sketch sketch={pick(page.url.pathname)} />
+			<Sketch sketch={sketchFor(page.url.pathname)} />
 		{/key}
 	</div>
 	<div class="container bar">

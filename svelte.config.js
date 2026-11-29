@@ -3,7 +3,7 @@ import { mdsvex } from 'mdsvex';
 import path from 'node:path';
 
 // mdsvex needs an absolute path with forward slashes, on Windows too.
-const postLayout = path.resolve('src/lib/Post.svelte').split(path.sep).join('/');
+const layout = (file) => path.resolve('src/lib', file).split(path.sep).join('/');
 
 /** @type {import('@sveltejs/kit').Config} */
 const config = {
@@ -17,8 +17,8 @@ const config = {
 	preprocess: [
 		mdsvex({
 			extension: '.md',
-			// Every Markdown page under src/routes/blog is a post and gets this layout.
-			layout: { _: postLayout }
+			// Markdown pages are posts unless their frontmatter says `layout: project`.
+			layout: { _: layout('Post.svelte'), project: layout('Project.svelte') }
 		})
 	]
 };

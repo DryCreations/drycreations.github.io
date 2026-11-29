@@ -1,10 +1,10 @@
 <script>
 	import { base } from '$app/paths';
-	import { projects, site } from '$lib/site.js';
+	import { site } from '$lib/site.js';
 
-	const link = (href) => (href.startsWith('/') ? base + href : href);
-	// Groups appear in the order their kind first shows up in the list.
-	const kinds = [...new Set(projects.map((p) => p.kind))];
+	let { data } = $props();
+	// Groups appear in the order their kind first shows up (projects are sorted by `order`).
+	const kinds = $derived([...new Set(data.projects.map((p) => p.kind))]);
 </script>
 
 <svelte:head>
@@ -17,20 +17,22 @@
 {#each kinds as kind}
 	<h2 class="section-title">{kind}</h2>
 	<div class="grid">
-		{#each projects.filter((p) => p.kind === kind) as project}
-			<article>
+		{#each data.projects.filter((p) => p.kind === kind) as project}
+			<a class="card" href={base + project.href}>
 				{#if project.cover}
-					<img src={base + project.cover.src} alt="" width="960" height={project.cover.height} />
+					<img
+						src={base + project.cover.src}
+						alt=""
+						width={project.cover.width}
+						height={project.cover.height}
+					/>
 				{/if}
-				<div class="body">
+				<span class="body">
 					{#if project.status}<span class="tag">{project.status}</span>{/if}
-					<h3>{project.title}</h3>
-					<p>{project.blurb}</p>
-					{#if project.href}
-						<a class="more" href={link(project.href)} rel="noopener">{project.cta} →</a>
-					{/if}
-				</div>
-			</article>
+					<span class="title">{project.title}</span>
+					<span>{project.blurb}</span>
+				</span>
+			</a>
 		{/each}
 	</div>
 {/each}
@@ -41,11 +43,17 @@
 		grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
 		gap: var(--space-6);
 	}
-	article {
+	.card {
+		display: block;
 		border: var(--stroke-frame) solid var(--ink);
 		background: var(--bg-200);
+		color: var(--ink);
+		text-decoration: none;
 	}
-	article img {
+	.card:hover {
+		box-shadow: var(--shadow-print);
+	}
+	.card img {
 		display: block;
 		width: 100%;
 		border-bottom: var(--stroke-frame) solid var(--ink);
@@ -56,11 +64,10 @@
 		justify-items: start;
 		padding: var(--space-4);
 	}
-	h3 {
+	.title {
+		font-family: var(--font-display);
 		font-size: 24px;
 		line-height: 1.1;
-	}
-	p {
-		margin: 0;
+		text-transform: uppercase;
 	}
 </style>

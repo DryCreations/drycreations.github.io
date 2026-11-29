@@ -244,6 +244,13 @@ main {
 	gap: var(--space-2);
 }
 
+.post .banner {
+	height: 220px;
+	margin-bottom: var(--space-8);
+	border: var(--stroke-frame) solid var(--ink);
+	background: var(--bg-000);
+}
+
 /* Post page: body, a reserved side column for the contents list, and neighbours */
 .post .columns {
 	display: grid;
@@ -311,6 +318,40 @@ button.tag:hover {
 	color: var(--on-violet);
 }
 
+/* Project page */
+.project > header {
+	margin-bottom: var(--space-8);
+}
+.project .page-lede {
+	margin: var(--space-3) 0 var(--space-4);
+}
+.project .links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-4);
+	margin: 0;
+}
+.project .shots {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 28rem), 1fr));
+	gap: var(--space-4);
+	margin: var(--space-8) 0;
+}
+.project .shots a {
+	display: block;
+	border: var(--stroke-frame) solid var(--ink);
+}
+.project .shots img {
+	display: block;
+	width: 100%;
+}
+.project .prose {
+	max-width: none;
+}
+.project .prose > p {
+	max-width: 68ch;
+}
+
 /* Code highlighting marks HTML tags with a "tag" class too. Keep the label style out of code. */
 .prose pre .tag {
 	display: inline;
@@ -326,8 +367,14 @@ button.tag:hover {
 	color: var(--ink-muted);
 }
 .prose pre .keyword,
-.prose pre .function {
+.prose pre .function,
+.prose pre .tag {
 	color: var(--violet-text);
+}
+.prose pre .string,
+.prose pre .number,
+.prose pre .attr-value {
+	font-weight: 700;
 }
 
 /* Post page */
@@ -347,6 +394,28 @@ button.tag:hover {
 }
 .post .prose {
 	margin-bottom: var(--space-12);
+}
+
+/* Task lists and the live code editors (Klipse) inside posts */
+.prose li:has(> input[type='checkbox']) {
+	list-style: none;
+	margin-left: calc(-1 * var(--space-6));
+}
+.prose .CodeMirror {
+	height: auto;
+	font-family: var(--font-mono);
+	font-size: 13px;
+	border: 1px solid var(--line);
+	/* the editor brings its own light colours, so it keeps a paper ground in both themes */
+	background: #fbf9f4;
+	color: #15161c;
+}
+.prose .CodeMirror pre {
+	margin: 0;
+	padding: 0 4px;
+	border: 0;
+	background: none;
+	overflow: visible;
 }
 
 /* Post body */
