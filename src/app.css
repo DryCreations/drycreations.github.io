@@ -1,7 +1,620 @@
-@import 'tailwindcss';
+/* DryCreations theme. Values come from the DryCreations design system:
+   https://claude.ai/artifact/1WvUMVXnjuJartVqq91iQK
+   Layout: a centred column with a plain header and footer, like the old svelte-kit-blog. */
 
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+/* The fonts are preloaded and swap in when ready. Each fallback below is a system font of nearly
+   the same width (Arial Black, Courier New), so text keeps its line breaks when the swap happens. */
+@font-face {
+	font-family: 'Bowlby One';
+	src: url('/fonts/BowlbyOne-Regular.woff2') format('woff2');
+	font-display: swap;
+}
+@font-face {
+	font-family: 'Special Elite';
+	src: url('/fonts/SpecialElite-Regular.woff2') format('woff2');
+	font-display: swap;
+}
+@font-face {
+	font-family: 'JetBrains Mono';
+	src: url('/fonts/JetBrainsMono-Variable.woff2') format('woff2');
+	font-weight: 100 800;
+	font-display: swap;
+}
 
-@plugin '@tailwindcss/typography';
+/* A stand-in for Special Elite while it loads: Courier New scaled to the same width,
+   so labels and tag rows wrap the same way before and after. */
+@font-face {
+	font-family: 'Special Elite Fallback';
+	src: local('Courier New');
+	size-adjust: 97%;
+}
+
+:root {
+	/* paper (light) */
+	--bg-000: #e6e1d6;
+	--bg-100: #f4f1ea;
+	--bg-200: #fbf9f4;
+	--line: #1b1a20;
+	--ink: #15161c;
+	--ink-muted: #57545f;
+	--violet: #c29cf8;
+	--on-violet: #15161c;
+	--violet-text: #6124c4;
+	--tangerine: #e2450e;
+	--focus-ring: #6124c4;
+
+	/* Arial Black first: it is almost exactly as wide as Bowlby One, so titles don't re-wrap when the font loads */
+	--font-display: 'Bowlby One', 'Arial Black', Impact, sans-serif;
+	--font-typewriter: 'Special Elite', 'Special Elite Fallback', 'Courier New', Courier, monospace;
+	--font-mono: 'JetBrains Mono', 'Courier New', ui-monospace, Menlo, Consolas, monospace;
+
+	--space-1: 4px;
+	--space-2: 8px;
+	--space-3: 12px;
+	--space-4: 16px;
+	--space-6: 24px;
+	--space-8: 32px;
+	--space-12: 48px;
+	--stroke-frame: 3px;
+	--shadow-print: 6px 6px 0 var(--tangerine);
+	color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+	:root:not([data-theme='light']) {
+		/* night (dark) */
+		--bg-000: #15161c;
+		--bg-100: #1f2029;
+		--bg-200: #2a2b36;
+		--line: #7d86ad;
+		--ink: #f4f1ea;
+		--ink-muted: #a7a9bf;
+		--violet-text: #c29cf8;
+		--focus-ring: #c29cf8;
+		color-scheme: dark;
+	}
+}
+/* The same night values again, for a visitor who picked dark on a light system. */
+:root[data-theme='dark'] {
+	/* night (dark) */
+	--bg-000: #15161c;
+	--bg-100: #1f2029;
+	--bg-200: #2a2b36;
+	--line: #7d86ad;
+	--ink: #f4f1ea;
+	--ink-muted: #a7a9bf;
+	--violet-text: #c29cf8;
+	--focus-ring: #c29cf8;
+	color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+html {
+	-webkit-text-size-adjust: 100%;
+	overflow-x: clip; /* the home hero is exactly as wide as the window */
+}
+body {
+	margin: 0;
+	min-height: 100vh;
+	display: flex;
+	flex-direction: column;
+	background: var(--bg-100);
+	color: var(--ink);
+	font-family: var(--font-mono);
+	font-size: 15px;
+	line-height: 24px;
+}
+img,
+video {
+	max-width: 100%;
+	height: auto;
+}
+a {
+	color: var(--violet-text);
+	text-underline-offset: 3px;
+}
+:focus-visible {
+	outline: 3px solid var(--focus-ring);
+	outline-offset: 2px;
+}
+h1,
+h2,
+h3 {
+	font-family: var(--font-display);
+	font-weight: 400;
+	text-transform: uppercase;
+	text-wrap: balance;
+	margin: 0;
+}
+
+/* Layout */
+.container {
+	width: 100%;
+	max-width: 64rem;
+	margin: 0 auto;
+	padding-inline: var(--space-4);
+}
+main {
+	flex: 1;
+	padding-block: var(--space-8) var(--space-12);
+}
+.page-title {
+	font-size: clamp(32px, 6vw, 48px);
+	line-height: 1;
+	margin-bottom: var(--space-2);
+}
+.page-lede {
+	font-family: var(--font-typewriter);
+	font-size: 18px;
+	line-height: 26px;
+	color: var(--ink-muted);
+	margin: 0 0 var(--space-8);
+	max-width: 60ch;
+}
+.section-title {
+	font-size: 24px;
+	line-height: 1.1;
+	margin: var(--space-12) 0 var(--space-4);
+}
+.typed {
+	font-family: var(--font-typewriter);
+	font-size: 18px;
+	line-height: 26px;
+}
+.muted {
+	color: var(--ink-muted);
+}
+.label {
+	font-family: var(--font-typewriter);
+	font-size: 15px;
+	line-height: 20px;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+}
+.small {
+	font-size: 12px;
+	line-height: 16px;
+	font-weight: 500;
+}
+
+/* Arrow link ("More about me →") */
+.more {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--space-2);
+	font-family: var(--font-typewriter);
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	text-decoration: none;
+}
+.more:hover {
+	text-decoration: underline;
+}
+
+/* Button */
+.btn {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--space-2);
+	font-family: var(--font-typewriter);
+	font-size: 15px;
+	line-height: 20px;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	padding: 10px var(--space-4);
+	border: var(--stroke-frame) solid var(--ink);
+	background: var(--bg-200);
+	color: var(--ink);
+	text-decoration: none;
+	cursor: pointer;
+}
+.btn:hover {
+	background: var(--violet);
+	color: var(--on-violet);
+}
+.btn-primary {
+	background: var(--violet);
+	color: var(--on-violet);
+	box-shadow: var(--shadow-print);
+}
+.btn-primary:hover {
+	box-shadow: 3px 3px 0 var(--tangerine);
+	transform: translate(3px, 3px);
+}
+
+/* Tag */
+.tag {
+	display: inline-block;
+	font-family: var(--font-typewriter);
+	font-size: 13px;
+	line-height: 18px;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	padding: 1px var(--space-2);
+	border: 2px solid var(--ink);
+	background: var(--bg-200);
+	color: var(--ink);
+}
+.tag-violet {
+	background: var(--violet);
+	color: var(--on-violet);
+}
+.tag-new::before {
+	content: '';
+	display: inline-block;
+	width: 8px;
+	height: 8px;
+	margin-right: 6px;
+	background: var(--tangerine);
+}
+.tags {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-2);
+}
+
+/* Post page: body, a reserved side column for the contents list, and neighbours */
+.post .columns {
+	display: grid;
+	grid-template-columns: minmax(0, 68ch) minmax(0, 1fr);
+	gap: var(--space-8);
+}
+.post .contents {
+	position: sticky;
+	top: var(--space-6);
+	align-self: start;
+	font-size: 13px;
+	line-height: 20px;
+}
+.post .contents .label {
+	margin: 0 0 var(--space-2);
+}
+.post .contents ol {
+	margin: 0;
+	padding-left: var(--space-4);
+}
+.post .contents a {
+	color: var(--ink-muted);
+}
+.post .contents a:hover {
+	color: var(--violet-text);
+}
+@media (max-width: 900px) {
+	.post .columns {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.post .contents {
+		display: none;
+	}
+}
+.post .neighbours {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: var(--space-4);
+	margin: var(--space-8) 0 var(--space-4);
+	padding-top: var(--space-4);
+	border-top: 1px solid var(--line);
+}
+.post .neighbours a {
+	display: grid;
+	gap: var(--space-1);
+	color: var(--ink);
+	text-decoration: none;
+}
+.post .neighbours a:hover {
+	color: var(--violet-text);
+}
+.post .neighbours .label {
+	color: var(--ink-muted);
+}
+.post .neighbours .newer {
+	grid-column: 2;
+	text-align: right;
+}
+a.tag {
+	text-decoration: none;
+}
+a.tag:hover,
+button.tag:hover {
+	background: var(--violet);
+	color: var(--on-violet);
+}
+
+/* Project page */
+.project > header {
+	margin-bottom: var(--space-8);
+}
+.project .page-lede {
+	margin: var(--space-3) 0 var(--space-4);
+}
+.project .links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-4);
+	margin: 0;
+}
+.project .shots {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 28rem), 1fr));
+	gap: var(--space-4);
+	margin: var(--space-8) 0;
+}
+.project .shots a {
+	display: block;
+	border: var(--stroke-frame) solid var(--ink);
+}
+.project .shots img {
+	display: block;
+	width: 100%;
+}
+.project .prose {
+	max-width: none;
+}
+.project .prose > p {
+	max-width: 68ch;
+}
+
+/* Post page */
+.post > header {
+	margin-bottom: var(--space-8);
+}
+.post > header .page-lede {
+	margin-bottom: var(--space-4);
+}
+.post .cover {
+	display: block;
+	width: auto;
+	max-height: 420px;
+	margin-bottom: var(--space-8);
+	border: var(--stroke-frame) solid var(--ink);
+	box-shadow: var(--shadow-print);
+}
+.post .prose {
+	margin-bottom: var(--space-12);
+}
+
+/* Post body */
+.prose {
+	max-width: 68ch;
+}
+.prose > * {
+	margin: 0 0 var(--space-4);
+}
+.prose h2 {
+	font-size: 24px;
+	line-height: 1.1;
+	margin-top: var(--space-8);
+}
+.prose h3 {
+	font-size: 18px;
+	line-height: 1.2;
+	margin-top: var(--space-6);
+}
+.prose h4,
+.prose h5,
+.prose h6 {
+	font-family: var(--font-typewriter);
+	font-size: 16px;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	margin-top: var(--space-6);
+}
+.prose mark {
+	background: var(--violet);
+	color: var(--on-violet);
+	padding: 0 2px;
+}
+.prose blockquote {
+	padding: var(--space-4);
+	border: var(--stroke-frame) solid var(--ink);
+	background: var(--bg-200);
+	font-family: var(--font-typewriter);
+	font-size: 18px;
+	line-height: 26px;
+}
+.prose img,
+.prose video,
+.prose .video {
+	display: block;
+	border: var(--stroke-frame) solid var(--ink);
+}
+.prose .video {
+	width: 100%;
+	aspect-ratio: 16 / 9;
+}
+.prose table {
+	display: block;
+	max-width: 100%;
+	overflow-x: auto;
+	border-collapse: collapse;
+	font-variant-numeric: tabular-nums;
+}
+.prose td,
+.prose th {
+	border: 1px solid var(--line);
+	padding: var(--space-1) var(--space-3);
+	text-align: center;
+}
+.prose hr {
+	border: 0;
+	border-top: 1px solid var(--line);
+	margin: var(--space-8) 0;
+}
+.prose ul,
+.prose ol {
+	padding-left: var(--space-6);
+}
+.prose li > ul,
+.prose li > ol {
+	margin: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.btn-primary:hover {
+		transform: none;
+	}
+}
+
+/* Code. Blocks share the frame of quotes and images; colours are two inks, violet and muted. */
+.prose :not(pre) > code {
+	padding: 1px 5px;
+	border: 1px solid var(--bg-000);
+	background: var(--bg-200);
+	font-size: 0.93em;
+}
+.prose pre {
+	margin-block: var(--space-6);
+	padding: var(--space-4);
+	overflow-x: auto;
+	border: var(--stroke-frame) solid var(--ink);
+	background: var(--bg-200);
+	font-size: 13.5px;
+	line-height: 22px;
+	tab-size: 2;
+	scrollbar-width: thin;
+	scrollbar-color: var(--ink-muted) transparent;
+}
+.prose pre code {
+	font-family: var(--font-mono);
+}
+.prose pre .tok.comment,
+.prose pre .tok.punctuation,
+.prose pre .tok.operator,
+.prose pre .tok.list_marker,
+.prose pre .tok.blockquote_marker {
+	color: var(--ink-muted);
+}
+.prose pre .tok.comment {
+	font-style: italic;
+}
+.prose pre .tok.keyword,
+.prose pre .tok.function,
+.prose pre .tok.type,
+.prose pre .tok.tag,
+.prose pre .tok.heading,
+.prose pre .tok.builtin {
+	color: var(--violet-text);
+}
+.prose pre .tok.keyword,
+.prose pre .tok.heading,
+.prose pre .tok.string,
+.prose pre .tok.number,
+.prose pre .tok.boolean,
+.prose pre .tok.bold {
+	font-weight: 700;
+}
+.prose pre .tok.italic {
+	font-style: italic;
+}
+.prose pre .tok.strike {
+	text-decoration: line-through;
+}
+.prose li:has(> input[type='checkbox']) {
+	list-style: none;
+	margin-left: calc(-1 * var(--space-6));
+}
+
+/* Live code: an editable block with a Run button and an output pane */
+.livecode {
+	margin-block: var(--space-6);
+	border: var(--stroke-frame) solid var(--ink);
+	background: var(--bg-200);
+}
+.livecode-bar {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4);
+	border-bottom: var(--stroke-frame) solid var(--ink);
+	background: var(--violet);
+	color: var(--on-violet);
+}
+.livecode-bar .btn {
+	padding: 4px var(--space-4);
+}
+.livecode textarea {
+	display: block;
+	width: 100%;
+	padding: var(--space-4);
+	border: 0;
+	resize: vertical;
+	background: var(--bg-200);
+	color: var(--ink);
+	font-family: var(--font-mono);
+	font-size: 13.5px;
+	line-height: 22px;
+	tab-size: 2;
+	white-space: pre;
+	overflow-x: auto;
+}
+.prose .livecode-output {
+	margin: 0;
+	border: 0;
+	border-top: var(--stroke-frame) solid var(--ink);
+	background: var(--bg-000);
+	white-space: pre-wrap;
+}
+
+/* Image viewer (posts, projects) and what opens it */
+.zoomable {
+	cursor: zoom-in;
+}
+dialog {
+	width: min(94vw, 80rem);
+	max-height: 94vh;
+	padding: var(--space-4);
+	border: var(--stroke-frame) solid var(--ink);
+	background: var(--bg-100);
+	color: var(--ink);
+}
+dialog::backdrop {
+	background: #15161c;
+	opacity: 0.85;
+}
+dialog > img {
+	display: block;
+	width: 100%;
+	max-height: 76vh;
+	object-fit: contain;
+	background: var(--bg-000);
+}
+dialog .caption {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--space-4);
+	margin-top: var(--space-4);
+}
+dialog .caption p {
+	margin: 0;
+}
+dialog .controls {
+	display: flex;
+	gap: var(--space-2);
+}
+
+/* Pattern tiles: tone-on-tone brand patterns, used as the cover of a project that has no image. */
+.pattern {
+	position: relative;
+	background: var(--bg-000);
+}
+.pattern::before {
+	content: '';
+	position: absolute;
+	inset: 0;
+	background: var(--ink-muted);
+	opacity: 0.35;
+	-webkit-mask: var(--mask) 0 0 / 32px 32px;
+	mask: var(--mask) 0 0 / 32px 32px;
+	--mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Cpath d='M9 6h6a10 10 0 0 1 0 20H9z'/%3E%3C/svg%3E");
+}
+.pattern-lids::before {
+	--mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Cpath d='M6 12h20a10 10 0 0 1-20 0z'/%3E%3C/svg%3E");
+}
+.pattern-hatch::before {
+	--mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Cpath d='M-4 20L20-4M12 36L36 12M-4 36L36-4' stroke='%23000' stroke-width='3'/%3E%3C/svg%3E");
+}

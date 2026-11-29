@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Voronoi Diagram</title>
+  <script src="https://cdn.jsdelivr.net/npm/p5@1.11.2/lib/p5.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+  <script src="https://cdn.jsdelivr.net/npm/d3-delaunay@6"></script>
+  <link rel="stylesheet" href="styles.css">
+  <!-- Remove the script from head -->
+  <!-- <script src="sketch.js"></script> -->
+</head>
+<body>
+  <div class="container">
+    <div id="topControls">
+      <h1>Voronoi Diagram Generator</h1>
+      <!-- Existing buttons and global settings up here -->
+      <h3>Editing Layer</h3>
+      <div class="toggle-container">
+        <label for="editingLayer">Select Layer to Edit:</label>
+        <select id="editingLayer">
+          <option value="coloredTiles">Colored Tiles</option>
+          <option value="dots">Dots</option>
+          <option value="delaunayCircles">Delaunay Circles</option>
+          <option value="delaunay">Delaunay</option>
+          <option value="voronoiEdges">Voronoi Edges</option>
+          <option value="voronoiFilled">Voronoi Filled</option>
+          <option value="coloredTilesBelowVoronoi">Colored Tiles Below Voronoi</option>
+          <option value="coloredTilesAboveVoronoi">Colored Tiles Above Voronoi</option>
+        </select>
+      </div>
+
+      <h3>Export Settings</h3>
+      <div class="toggle-container">
+        <label for="exportSize">Export Size:</label>
+        <select id="exportSize">
+          <option value="1">1x (Current Size)</option>
+          <option value="2">2x</option>
+          <option value="3">3x</option>
+          <option value="4">4x</option>
+          <option value="5">5x</option>
+          <option value="6">6x</option>
+          <option value="7">7x</option>
+          <option value="8">8x</option>
+          <option value="9">9x</option>
+          <option value="10">10x</option>
+        </select>
+      </div>
+
+      <h3>Actions</h3>
+      <div class="controls">
+        <button id="generateNewPointsButton">Generate New Points</button>
+        <button id="exportImageButton">Export Image</button>
+      </div>
+
+      <h3>Additional Settings</h3>
+      <div class="toggle-container">
+        <label for="numPointsInput">Number of Points:</label>
+        <input type="number" id="numPointsInput" value="10">
+      </div>
+    </div>
+
+    <div class="layer-controls">
+      <!-- Colored Tiles -->
+      <div class="layer-section">
+        <h4>Colored Tiles</h4>
+        <label>
+          <input type="checkbox" id="layerColoredTiles" checked>
+          Enable
+        </label>
+        <label for="coloredTilesBlurInput">Blur:</label>
+        <input type="number" id="coloredTilesBlurInput" value="0" min="0">
+        <label for="coloredTilesThresholdInput">Threshold:</label>
+        <input type="number" id="coloredTilesThresholdInput" value="128" min="0" max="255">
+        <label for="tileColorsInput">Tile Colors (Comma Separated):</label>
+        <input type="text" id="tileColorsInput" value="#E0E0E0, #B3B3B3, #808080, #4D4D4D, #1A1A1A, #6699CC, #CC6666, #66CC66">
+        <!-- Shadow controls: place them right below the main toggle -->
+        <div class="shadow-controls">
+          <label>Shadow</label>
+          <input type="checkbox" id="layerColoredTilesShadow">
+          <input type="text" id="layerColoredTilesShadowColor" value="#4D4D4D">
+          <input type="number" id="layerColoredTilesShadowOpacity" value="255" min="0" max="255">
+          <input type="number" id="layerColoredTilesShadowBlur" value="10" min="0">
+        </div>
+        <!-- Screen controls: place them right next to or below shadow -->
+        <div class="screen-controls">
+          <label>Screen</label>
+          <input type="checkbox" id="layerColoredTilesScreen">
+          <input type="text" id="layerColoredTilesScreenColor" value="#FFFFFF">
+          <input type="number" id="layerColoredTilesScreenOpacity" value="63" min="0" max="255">
+        </div>
+      </div>
+
+      <!-- Dots -->
+      <div class="layer-section">
+        <h4>Dots</h4>
+        <label>
+          <input type="checkbox" id="layerDots">
+          Enable
+        </label>
+        <label for="dotsColorInput">Color:</label>
+        <input type="text" id="dotsColorInput" value="#6699CC">
+        <label for="dotsTransparencyInput">Transparency:</label>
+        <input type="number" id="dotsTransparencyInput" value="255" min="0" max="255">
+        <label for="dotsWeightInput">Weight:</label>
+        <input type="number" id="dotsWeightInput" value="12" min="1">
+        <label for="dotsBlurInput">Blur:</label>
+        <input type="number" id="dotsBlurInput" value="5" min="0">
+        <label for="dotsThresholdInput">Threshold:</label>
+        <input type="number" id="dotsThresholdInput" value="128" min="0" max="255">
+        <!-- Shadow controls for dots -->
+        <div class="shadow-controls">
+          <label>Shadow</label>
+          <input type="checkbox" id="layerDotsShadow">
+          <input type="text" id="layerDotsShadowColor" value="#4D4D4D">
+          <input type="number" id="layerDotsShadowOpacity" value="255" min="0" max="255">
+          <input type="number" id="layerDotsShadowBlur" value="10" min="0">
+        </div>
+        <!-- Screen controls for dots -->
+        <div class="screen-controls">
+          <label>Screen</label>
+          <input type="checkbox" id="layerDotsScreen">
+          <input type="text" id="layerDotsScreenColor" value="#FFFFFF">
+          <input type="number" id="layerDotsScreenOpacity" value="63" min="0" max="255">
+        </div>
+      </div>
+
+      <!-- Delaunay Circles -->
+      <div class="layer-section">
+        <h4>Delaunay Circles</h4>
+        <label>
+          <input type="checkbox" id="layerDelaunayCircles" checked>
+          Enable
+        </label>
+        <label for="delaunayCirclesBlurInput">Blur:</label>
+        <input type="number" id="delaunayCirclesBlurInput" value="5" min="0">
+        <label for="delaunayCirclesThresholdInput">Threshold:</label>
+        <input type="number" id="delaunayCirclesThresholdInput" value="128" min="0" max="255">
+        <label for="delaunayCircleColorInput">Circle Color:</label>
+        <input type="text" id="delaunayCircleColorInput" value="#555555">
+        <label for="delaunayCircleTransparencyInput">Transparency:</label>
+        <input type="number" id="delaunayCircleTransparencyInput" value="255" min="0" max="255">
+        <label for="delaunayCircleWeightInput">Weight:</label>
+        <input type="number" id="delaunayCircleWeightInput" value="12" min="1">
+        <!-- Shadow controls for delaunayCircles -->
+        <div class="shadow-controls">
+          <label>Shadow</label>
+          <input type="checkbox" id="layerDelaunayCirclesShadow">
+          <input type="text" id="layerDelaunayCirclesShadowColor" value="#4D4D4D">
+          <input type="number" id="layerDelaunayCirclesShadowOpacity" value="255" min="0" max="255">
+          <input type="number" id="layerDelaunayCirclesShadowBlur" value="10" min="0">
+        </div>
+        <!-- Screen controls for delaunayCircles -->
+        <div class="screen-controls">
+          <label>Screen</label>
+          <input type="checkbox" id="layerDelaunayCirclesScreen">
+          <input type="text" id="layerDelaunayCirclesScreenColor" value="#FFFFFF">
+          <input type="number" id="layerDelaunayCirclesScreenOpacity" value="63" min="0" max="255">
+        </div>
+      </div>
+
+      <!-- Delaunay Triangles -->
+      <div class="layer-section">
+        <h4>Delaunay Triangulation</h4>
+        <label>
+          <input type="checkbox" id="layerDelaunay" checked>
+          Enable
+        </label>
+        <label for="delaunayBlurInput">Blur:</label>
+        <input type="number" id="delaunayBlurInput" value="5" min="0">
+        <label for="delaunayThresholdInput">Threshold:</label>
+        <input type="number" id="delaunayThresholdInput" value="128" min="0" max="255">
+        <label for="delaunayEdgeColorInput">Edge Color:</label>
+        <input type="text" id="delaunayEdgeColorInput" value="#333333">
+        <label for="delaunayEdgeTransparencyInput">Transparency:</label>
+        <input type="number" id="delaunayEdgeTransparencyInput" value="255" min="0" max="255">
+        <label for="delaunayEdgeWeightInput">Weight:</label>
+        <input type="number" id="delaunayEdgeWeightInput" value="12" min="1">
+        <div class="shadow-controls">
+          <label>Shadow</label>
+          <input type="checkbox" id="layerDelaunayShadow">
+          <input type="text" id="layerDelaunayShadowColor" value="#4D4D4D">
+          <input type="number" id="layerDelaunayShadowOpacity" value="255" min="0" max="255">
+          <input type="number" id="layerDelaunayShadowBlur" value="10" min="0">
+        </div>
+        <div class="screen-controls">
+          <label>Screen</label>
+          <input type="checkbox" id="layerDelaunayScreen">
+          <input type="text" id="layerDelaunayScreenColor" value="#FFFFFF">
+          <input type="number" id="layerDelaunayScreenOpacity" value="63" min="0" max="255">
+        </div>
+      </div>
+
+      <!-- Voronoi Edges -->
+      <div class="layer-section">
+        <h4>Voronoi Edges</h4>
+        <label>
+          <input type="checkbox" id="layerVoronoi">
+          Enable
+        </label>
+        <label for="voronoiEdgesBlurInput">Blur:</label>
+        <input type="number" id="voronoiEdgesBlurInput" value="5" min="0">
+        <label for="voronoiEdgesThresholdInput">Threshold:</label>
+        <input type="number" id="voronoiEdgesThresholdInput" value="128" min="0" max="255">
+        <label for="edgeColorInput">Edge Color:</label>
+        <input type="text" id="edgeColorInput" value="#E0E0E0">
+        <label for="edgeTransparencyInput">Transparency:</label>
+        <input type="number" id="edgeTransparencyInput" value="255" min="0" max="255">
+        <label for="voronoiEdgesWeightInput">Weight:</label>
+        <input type="number" id="edgeWeightInput" value="12" min="1">
+        <div class="shadow-controls">
+          <label>Shadow</label>
+          <input type="checkbox" id="layerVoronoiEdgesShadow">
+          <input type="text" id="layerVoronoiEdgesShadowColor" value="#4D4D4D">
+          <input type="number" id="layerVoronoiEdgesShadowOpacity" value="255" min="0" max="255">
+          <input type="number" id="layerVoronoiEdgesShadowBlur" value="10" min="0">
+        </div>
+        <div class="screen-controls">
+          <label>Screen</label>
+          <input type="checkbox" id="layerVoronoiEdgesScreen">
+          <input type="text" id="layerVoronoiEdgesScreenColor" value="#FFFFFF">
+          <input type="number" id="layerVoronoiEdgesScreenOpacity" value="63" min="0" max="255">
+        </div>
+      </div>
+
+      <!-- Voronoi Filled -->
+      <div class="layer-section">
+        <h4>Voronoi Filled</h4>
+        <label>
+          <input type="checkbox" id="layerVoronoiFilled" checked>
+          Enable
+        </label>
+        <label for="voronoiFilledBlurInput">Blur:</label>
+        <input type="number" id="voronoiFilledBlurInput" value="5" min="0">
+        <label for="voronoiFilledThresholdInput">Threshold:</label>
+        <input type="number" id="voronoiFilledThresholdInput" value="128" min="0" max="255">
+        <label for="voronoiFillColorInput">Fill Color:</label>
+        <input type="text" id="voronoiFillColorInput" value="#E0E0E0">
+        <label for="voronoiFillTransparencyInput">Transparency:</label>
+        <input type="number" id="voronoiFillTransparencyInput" value="255" min="0" max="255">
+        <label for="voronoiFillWeightInput">Weight:</label>
+        <input type="number" id="voronoiFillWeightInput" value="12" min="1">
+        <div class="shadow-controls">
+          <label>Shadow</label>
+          <input type="checkbox" id="layerVoronoiFilledShadow">
+          <input type="text" id="layerVoronoiFilledShadowColor" value="#4D4D4D">
+          <input type="number" id="layerVoronoiFilledShadowOpacity" value="255" min="0" max="255">
+          <input type="number" id="layerVoronoiFilledShadowBlur" value="10" min="0">
+        </div>
+        <div class="screen-controls">
+          <label>Screen</label>
+          <input type="checkbox" id="layerVoronoiFilledScreen">
+          <input type="text" id="layerVoronoiFilledScreenColor" value="#FFFFFF">
+          <input type="number" id="layerVoronoiFilledScreenOpacity" value="63" min="0" max="255">
+        </div>
+      </div>
+
+      <!-- Colored Tiles Below Voronoi -->
+      <div class="layer-section">
+        <h4>Extra Colored Tiles Below Voronoi</h4>
+        <label>
+          <input type="checkbox" id="layerColoredTilesBelowVoronoi">
+          Enable
+        </label>
+        <label for="extraTileColorsInput">Below Tile Colors (Comma Separated):</label>
+        <input type="text" id="extraTileColorsInput" value="invisible, #E0E0E0, #B3B3B3, #808080, #4D4D4D, #1A1A1A, #6699CC, #CC6666, #66CC66">
+        <div class="shadow-controls">
+          <label>Shadow</label>
+          <input type="checkbox" id="layerColoredTilesBelowVoronoiShadow">
+          <input type="text" id="layerColoredTilesBelowVoronoiShadowColor" value="#4D4D4D">
+          <input type="number" id="layerColoredTilesBelowVoronoiShadowOpacity" value="255" min="0" max="255">
+          <input type="number" id="layerColoredTilesBelowVoronoiShadowBlur" value="10" min="0">
+        </div>
+        <div class="screen-controls">
+          <label>Screen</label>
+          <input type="checkbox" id="layerColoredTilesBelowVoronoiScreen">
+          <input type="text" id="layerColoredTilesBelowVoronoiScreenColor" value="#FFFFFF">
+          <input type="number" id="layerColoredTilesBelowVoronoiScreenOpacity" value="63" min="0" max="255">
+        </div>
+      </div>
+
+      <!-- Colored Tiles Above Voronoi -->
+      <div class="layer-section">
+        <h4>Extra Colored Tiles Above Voronoi</h4>
+        <label>
+          <input type="checkbox" id="layerColoredTilesAboveVoronoi">
+          Enable
+        </label>
+        <label for="aboveTileColorsInput">Above Tile Colors (Comma Separated):</label>
+        <input type="text" id="aboveTileColorsInput" value="invisible, #E0E0E0, #B3B3B3, #808080, #4D4D4D, #1A1A1A, #6699CC, #CC6666, #66CC66">
+        <div class="shadow-controls">
+          <label>Shadow</label>
+          <input type="checkbox" id="layerColoredTilesAboveVoronoiShadow">
+          <input type="text" id="layerColoredTilesAboveVoronoiShadowColor" value="#4D4D4D">
+          <input type="number" id="layerColoredTilesAboveVoronoiShadowOpacity" value="255" min="0" max="255">
+          <input type="number" id="layerColoredTilesAboveVoronoiShadowBlur" value="10" min="0">
+        </div>
+        <div class="screen-controls">
+          <label>Screen</label>
+          <input type="checkbox" id="layerColoredTilesAboveVoronoiScreen">
+          <input type="text" id="layerColoredTilesAboveVoronoiScreenColor" value="#FFFFFF">
+          <input type="number" id="layerColoredTilesAboveVoronoiScreenOpacity" value="63" min="0" max="255">
+        </div>
+      </div>
+    </div>
+
+    <div id="canvas-container">
+      <!-- ...existing code... -->
+    </div>
+
+    <!-- Move script here -->
+    <script src="sketch.js"></script>
+  </div>
+</body>
+</html>
