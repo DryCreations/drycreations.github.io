@@ -5,7 +5,7 @@ author: "Hayden Mankin"
 categories: ["Liberty Run", "Devlog"]
 excerpt: ""
 original: "https://drycreations.itch.io/liberty-run/devlog/1774143/devlog-001-stone-abilties"
-image: "/blog/liberty-run-devlog-001-stone-abilities/01.png"
+image: "/blog/liberty-run-devlog-001-stone-abilities/01.webp"
 imageWidth: 1280
 imageHeight: 720
 imageAlt: "A black pair on its last liberty, a Bolster Stone in hand"
@@ -16,14 +16,14 @@ imageAlt: "A black pair on its last liberty, a Bolster Stone in hand"
 <p>Every stone has liberties: the empty points next to it. Stones of one color that touch share theirs as a group. A group with one liberty left is in atari, and at zero it’s captured. That’s most of Go, and it’s the number nearly every special stone in <strong>Liberty Run</strong> pokes at. (The name isn’t subtle.)</p>
 <h2>One line of text</h2>
 <p>You draw stones from your bag and play them from your hand, one stone a turn (most of the time). I tried to write every stone’s effect as “Trigger: Effect”. The trigger is when it happens, like <strong>Placed</strong> (the moment it goes down), <strong>When its group is in atari</strong> or <strong>When it captures</strong>. The effect is what it does, like reducing the liberties of a group next to it, or redrawing your hand.</p>
-<p><img src="/blog/liberty-run-devlog-001-stone-abilities/01.png" alt="A black pair on its last liberty, a Bolster Stone in hand" width="1280" height="720" loading="lazy" />
+<p><img src="/blog/liberty-run-devlog-001-stone-abilities/01.webp" alt="A black pair on its last liberty, a Bolster Stone in hand" width="1280" height="720" loading="lazy" />
 <em>Atari. The red 1 is the pair’s last liberty, and the stone in my hand says what it will do about it.</em></p>
 <h2>The Bulwark</h2>
 <p>A run starts by picking a character, which is really a starting set of stones. It also changes what drops through the run: stones and relics that fit the character come up more often. The Wanderer is the most basic one. You start with plain stones and nothing is weighted. <strong>The Bulwark</strong> starts with 2 Bolster Stones and 2 Sentinel Stones, and I’d say it’s been the easiest one to use (and the most useful for folks who misplay and need to recover).</p>
-<p><img src="/blog/liberty-run-devlog-001-stone-abilities/02.png" alt="The New Run screen with The Bulwark picked" width="1280" height="720" loading="lazy" />
+<p><img src="/blog/liberty-run-devlog-001-stone-abilities/02.webp" alt="The New Run screen with The Bulwark picked" width="1280" height="720" loading="lazy" />
 <em>There are ten characters total for now. This one helps most with defense.</em></p>
 <p><strong>Bolster Stone.</strong> Placed: your stones next to it become Bolstered. A Bolstered stone gives its group 1 more liberty for as long as the Bolster Stone stays on the board. In the picture above I play it on the pair’s last liberty, and a group that was one move from dying has three.</p>
-<p><img src="/blog/liberty-run-devlog-001-stone-abilities/03.png" alt="The same board after the Bolster Stone is played" width="1280" height="720" loading="lazy" />
+<p><img src="/blog/liberty-run-devlog-001-stone-abilities/03.webp" alt="The same board after the Bolster Stone is played" width="1280" height="720" loading="lazy" />
 <em>Same group, one stone later. From 1 liberty to 3, even though there are only 2 open points next to the group.</em></p>
 <p><strong>Sentinel Stone.</strong> This one waits. When its group is in atari, its group gets 1 more liberty for good. You play it early, forget about it, and the capture your opponent was counting on doesn’t happen.</p>
 <p>Neither stone wins anything on its own. They buy you a move, and in Go a move is a lot. The opponents bring their own bags too, and you’ll run into counters that take liberties away from your groups as well.</p>
@@ -31,7 +31,7 @@ imageAlt: "A black pair on its last liberty, a Bolster Stone in hand"
 <p><video src="/blog/liberty-run-devlog-001-stone-abilities/04.mp4" aria-label="A few turns: White’s Keen stone presses a black pair into atari, a Bolster Stone answers, and Black captures a stone" autoplay loop muted playsinline controls></video>
 <em>If you watch closely here you can see opposing modifiers (Bolstered vs. Pressed) countering eachother.</em></p>
 <p>Since the Bulwark’s drops lean towards defensive stones, these are a few of the stones you’ll see more of on a Bulwark run:</p>
-<p><img src="/blog/liberty-run-devlog-001-stone-abilities/05.png" alt="The cards of Sentinel, Keep, Warden and Undying Stones" width="1536" height="210" loading="lazy" />
+<p><img src="/blog/liberty-run-devlog-001-stone-abilities/05.webp" alt="The cards of Sentinel, Keep, Warden and Undying Stones" width="1536" height="210" loading="lazy" />
 <em>Sentinel, Keep, Warden and an Undying stone.</em></p>
 <h2>What’s next</h2>
 <p>I’ll probably keep talking about mechanics in the next post, likely a couple more stones. Here is one that isn’t in the demo. The <strong>Atlas Stone</strong> is a rare one that <strong>The Pathfinder</strong> sees more of, and it makes the board bigger. Placed: new Fertile points appear around it where the board has none, and you gain 0.5 komi per new point. A Fertile point is worth 2 points to whoever ends up with it.</p>

@@ -5,7 +5,7 @@ author: "Hayden Mankin"
 categories: ["Liberty Run", "Devlog"]
 excerpt: ""
 original: "https://drycreations.itch.io/liberty-run/devlog/1733959/devlog-000-hello-world"
-image: "/blog/liberty-run-devlog-000-hello-world/01.png"
+image: "/blog/liberty-run-devlog-000-hello-world/01.webp"
 imageWidth: 1920
 imageHeight: 1080
 imageAlt: "Your bag on the run map"
@@ -15,21 +15,21 @@ imageAlt: "Your bag on the run map"
 <h3>Roguelite Deckbuilder Meets Go</h3>
 <p>Every match is played on a Go board. You keep a bag of stones that acts as both your deck and your currency.</p>
 <p>Most stones are plain. Some are special: some help you capture, some protect a group, some change the score more directly, and some interact with your opponent’s bag. Win a fight and you can add stones to your bag or pick up relics, then take that bag into the next fight.</p>
-<p><img src="/blog/liberty-run-devlog-000-hello-world/01.png" alt="Your bag on the run map" width="1920" height="1080" loading="lazy" />
+<p><img src="/blog/liberty-run-devlog-000-hello-world/01.webp" alt="Your bag on the run map" width="1920" height="1080" loading="lazy" />
 <em>Your bag is your deck. Every stone you draw comes from here.</em></p>
-<p><img src="/blog/liberty-run-devlog-000-hello-world/02.png" alt="A hand of special stones mid-match" width="1920" height="1080" loading="lazy" />
+<p><img src="/blog/liberty-run-devlog-000-hello-world/02.webp" alt="A hand of special stones mid-match" width="1920" height="1080" loading="lazy" />
 <em>Mid-match: A full hand with one stone’s effect shown at the bottom.</em></p>
 <h3>You don’t need to know Go</h3>
 <p>Go has simple rules, but it’s very deep, so it can be hard to get into. I don’t think the AI in this game is the best (yet), so it shouldn’t be too hard on new players. The tutorial takes you through a real game on one board and covers the important rules: liberties, groups, atari and capture.</p>
-<p><img src="/blog/liberty-run-devlog-000-hello-world/03.png" alt="The tutorial on liberties" width="1920" height="1080" loading="lazy" />
+<p><img src="/blog/liberty-run-devlog-000-hello-world/03.webp" alt="The tutorial on liberties" width="1920" height="1080" loading="lazy" />
 <em>Liberties: the empty points next to a stone.</em></p>
-<p><img src="/blog/liberty-run-devlog-000-hello-world/04.png" alt="The tutorial on atari" width="1920" height="1080" loading="lazy" />
+<p><img src="/blog/liberty-run-devlog-000-hello-world/04.webp" alt="The tutorial on atari" width="1920" height="1080" loading="lazy" />
 <em>One liberty left is atari.</em></p>
-<p><img src="/blog/liberty-run-devlog-000-hello-world/05.png" alt="The tutorial introducing special stones" width="1920" height="1080" loading="lazy" />
+<p><img src="/blog/liberty-run-devlog-000-hello-world/05.webp" alt="The tutorial introducing special stones" width="1920" height="1080" loading="lazy" />
 <em>And your first special stone.</em></p>
 <h3>A hand you can draw</h3>
 <p>Your stones sit in a hand next to the board. You can open the hand editor and draw your own: change the skin color, paint on it, whatever you want. It shows up in your matches and on the menu (even in multiplayer). All of the cross hatching in the game is done with shaders. The only real image asset I’m using is the hand.</p>
-<p><img src="/blog/liberty-run-devlog-000-hello-world/06.png" alt="The hand editor" width="1920" height="1080" loading="lazy" />
+<p><img src="/blog/liberty-run-devlog-000-hello-world/06.webp" alt="The hand editor" width="1920" height="1080" loading="lazy" />
 <em>A few rings, a star and a heart. A couple of minutes of scribbling.</em></p>
 <h3>Where it’s at</h3>
 <p>The demo on the itch page has a full run of act 1, Quick Play, a limited Custom Game, the tutorial and the hand editor. The full game already has 89 special stones, 64 relics, 25 opponents, six acts, and multiplayer co-op/versus modes.</p>

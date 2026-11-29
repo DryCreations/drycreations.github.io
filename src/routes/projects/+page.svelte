@@ -21,7 +21,7 @@
 			<a class="card" href={base + project.href}>
 				{#if project.cover}
 					<img
-						src={base + project.cover.src}
+						src={base + project.cover.src.replace('.webp', '-800.webp')}
 						alt=""
 						width={project.cover.width}
 						height={project.cover.height}

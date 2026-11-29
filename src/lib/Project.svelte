@@ -17,6 +17,7 @@
 	// Posts tagged with this project come from src/routes/projects/+layout.server.js.
 	const { related = [] } = page.data;
 	const link = (href) => (href.startsWith('/') ? base + href : href);
+	const small = (src) => base + src.replace('.webp', '-800.webp');
 </script>
 
 <svelte:head>
@@ -51,14 +52,16 @@
 
 	{#if shots.length}
 		<div class="shots">
-			{#each shots as shot}
+			{#each shots as shot, i}
 				<a href={base + shot.src}>
 					<img
 						src={base + shot.src}
+						srcset="{small(shot.src)} 800w, {base + shot.src} {shot.width}w"
+						sizes="(min-width: 60rem) 30rem, 100vw"
 						alt={shot.alt}
 						width={shot.width}
 						height={shot.height}
-						loading="lazy"
+						loading={i < 2 ? 'eager' : 'lazy'}
 					/>
 				</a>
 			{/each}

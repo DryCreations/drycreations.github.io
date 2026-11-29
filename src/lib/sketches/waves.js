@@ -1,43 +1,35 @@
-// Stacked wave lines, drawn one at a time from the top. Each line is the one above it,
-// pushed around a little more by noise. After the last line it clears and starts again.
+// Stacked wave lines, drawn one at a time from the top. Lines lower down wander further.
+// After the last line it clears and starts again.
 
-export function waves(p, el) {
-	const css = getComputedStyle(el);
-	const ink = css.getPropertyValue('--ink-muted').trim();
-	const accent = css.getPropertyValue('--violet-text').trim();
-	const ground = css.getPropertyValue('--bg-000').trim();
+export function waves(s) {
+	const { ctx, random, noise } = s;
+	const ink = s.color('--ink-muted');
+	const accent = s.color('--violet-text');
+	const ground = s.color('--bg-000');
 	const gap = 9;
 	let y, seed;
 
 	function restart() {
-		p.background(ground);
-		seed = p.random(1000);
+		ctx.fillStyle = ground;
+		ctx.fillRect(0, 0, s.width, s.height);
+		seed = random(1000);
 		y = gap;
 	}
+	restart();
 
-	p.setup = function () {
-		p.createCanvas(el.offsetWidth, el.offsetHeight);
-		p.noFill();
-		p.frameRate(12);
-		restart();
-	};
-
-	p.draw = function () {
-		if (y > p.height) return restart();
-		const depth = y / p.height; // lines lower down wander further
-		p.stroke(p.random() < 0.1 ? accent : ink);
-		p.strokeWeight(1.5);
-		p.beginShape();
-		for (let x = -10; x <= p.width + 10; x += 10) {
-			const lift = (p.noise(seed + x * 0.006, y * 0.02) - 0.5) * 60 * depth;
-			p.vertex(x, y + lift);
+	return {
+		fps: 12,
+		draw() {
+			if (y > s.height) return restart();
+			const depth = y / s.height;
+			ctx.strokeStyle = random() < 0.1 ? accent : ink;
+			ctx.lineWidth = 1.5;
+			ctx.beginPath();
+			for (let x = -10; x <= s.width + 10; x += 10) {
+				ctx.lineTo(x, y + (noise(seed + x * 0.012, y * 0.04) - 0.5) * 60 * depth);
+			}
+			ctx.stroke();
+			y += gap;
 		}
-		p.endShape();
-		y += gap;
-	};
-
-	p.windowResized = function () {
-		p.resizeCanvas(el.offsetWidth, el.offsetHeight);
-		restart();
 	};
 }

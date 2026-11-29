@@ -4,7 +4,7 @@ date: "2020-12-02"
 author: "Hayden Mankin"
 categories: ["C/C++", "School", "Project", "Computer Science"]
 excerpt: "Using OpenGL to render a volumetric model"
-image: "/blog/volumetric-renderer/b2e33aba75.png"
+image: "/blog/volumetric-renderer/b2e33aba75.webp"
 imageWidth: 797
 imageHeight: 791
 imageAlt: "Heart"

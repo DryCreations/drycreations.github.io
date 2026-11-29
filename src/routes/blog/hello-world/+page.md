@@ -17,7 +17,7 @@ My name is Hayden Mankin, I'm currently an undergrad student studying Computer S
 
 I also have a large interest in generative art, so expect some posts describing my process and how I make images like this
 
-<img src="/blog/hello-world/2a22a0127c.png" alt="knots" width="2000" height="2000" loading="lazy" />
+<img src="/blog/hello-world/2a22a0127c.webp" alt="knots" width="2000" height="2000" loading="lazy" />
 
 
 There's a beauty to a lot of things in life, including computers, I think it will be a lot of fun to share what I love via this blog.

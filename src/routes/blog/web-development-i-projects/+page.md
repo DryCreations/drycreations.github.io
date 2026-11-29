@@ -23,7 +23,7 @@ Github Repository: [https://github.com/DryCreations/CS2800-Project1](https://git
 
 Live at: [https://drycreations.github.io/CS2800-Project1/](https://drycreations.github.io/CS2800-Project1/)
 
-<img src="/blog/web-development-i-projects/73319da813.png" alt="Screenshot of Project 1" width="3240" height="1932" loading="lazy" />
+<img src="/blog/web-development-i-projects/73319da813.webp" alt="Screenshot of Project 1" width="3240" height="1932" loading="lazy" />
 
 
 ### Project 2
@@ -41,4 +41,4 @@ Github Repository: [https://github.com/DryCreations/CS2800-Project3](https://git
 
 Live at: [https://drycreations.github.io/CS2800-Project3/](https://drycreations.github.io/CS2800-Project3/)
 
-<img src="/blog/web-development-i-projects/fa5fbe87fd.png" alt="Screenshot of Project 3" width="3240" height="1932" loading="lazy" />
+<img src="/blog/web-development-i-projects/fa5fbe87fd.webp" alt="Screenshot of Project 3" width="3240" height="1932" loading="lazy" />

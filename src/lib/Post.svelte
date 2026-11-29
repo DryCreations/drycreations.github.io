@@ -63,7 +63,14 @@
 	</header>
 
 	{#if image}
-		<img class="cover" src={base + image} alt={imageAlt} width={imageWidth} height={imageHeight} />
+		<img
+			class="cover"
+			src={base + image}
+			alt={imageAlt}
+			width={imageWidth}
+			height={imageHeight}
+			fetchpriority="high"
+		/>
 	{/if}
 
 	{#if !image && sketches[sketch]}

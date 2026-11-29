@@ -3,46 +3,39 @@
 
 const RULES = [30, 45, 73, 90, 105, 110, 150];
 
-export function automata(p, el) {
-	const css = getComputedStyle(el);
-	const ink = css.getPropertyValue('--ink-muted').trim();
-	const accent = css.getPropertyValue('--violet-text').trim();
-	const ground = css.getPropertyValue('--bg-000').trim();
+export function automata(s) {
+	const { ctx, random } = s;
+	const ink = s.color('--ink-muted');
+	const accent = s.color('--violet-text');
+	const ground = s.color('--bg-000');
 	const size = 6;
+	const columns = Math.ceil(s.width / size);
 	let cells, rule, y;
 
 	function restart() {
-		p.background(ground);
-		rule = p.random(RULES);
-		const columns = Math.ceil(p.width / size);
+		ctx.fillStyle = ground;
+		ctx.fillRect(0, 0, s.width, s.height);
+		rule = RULES[Math.floor(random(RULES.length))];
 		// rules 90 and 150 look best from a single seed; the others from noise
 		cells = Array.from({ length: columns }, (_, i) =>
-			rule === 90 || rule === 150 ? i === Math.floor(columns / 2) : p.random() < 0.5
+			rule === 90 || rule === 150 ? i === Math.floor(columns / 2) : random() < 0.5
 		);
 		y = 0;
 	}
+	restart();
 
-	p.setup = function () {
-		p.createCanvas(el.offsetWidth, el.offsetHeight);
-		p.noStroke();
-		p.frameRate(20);
-		restart();
-	};
-
-	p.draw = function () {
-		if (y >= p.height) restart();
-		p.fill(p.random() < 0.08 ? accent : ink); // the odd row comes out violet
-		cells.forEach((alive, x) => alive && p.rect(x * size, y, size - 1, size - 1));
-		const n = cells.length;
-		cells = cells.map((_, i) => {
-			const pattern = (cells[(i + n - 1) % n] << 2) | (cells[i] << 1) | cells[(i + 1) % n];
-			return Boolean((rule >> pattern) & 1);
-		});
-		y += size;
-	};
-
-	p.windowResized = function () {
-		p.resizeCanvas(el.offsetWidth, el.offsetHeight);
-		restart();
+	return {
+		fps: 20,
+		draw() {
+			if (y >= s.height) restart();
+			ctx.fillStyle = random() < 0.08 ? accent : ink; // the odd row comes out violet
+			cells.forEach((alive, x) => alive && ctx.fillRect(x * size, y, size - 1, size - 1));
+			cells = cells.map((_, i) => {
+				const left = cells[(i + columns - 1) % columns];
+				const right = cells[(i + 1) % columns];
+				return Boolean((rule >> ((left << 2) | (cells[i] << 1) | right)) & 1);
+			});
+			y += size;
+		}
 	};
 }

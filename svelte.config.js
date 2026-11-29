@@ -10,6 +10,8 @@ const config = {
 	extensions: ['.svelte', '.md'],
 	kit: {
 		adapter: adapter({ fallback: '404.html' }),
+		// Stylesheets this small go straight into the page instead of a separate request.
+		inlineStyleThreshold: 30000,
 		// A user site (drycreations.github.io) is served from the root, so BASE_PATH stays empty.
 		// relative: false keeps links as plain /blog/ paths, which the header compares against.
 		paths: { base: process.env.BASE_PATH || '', relative: false }

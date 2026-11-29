@@ -4,7 +4,7 @@ date: "2020-07-08"
 author: "Hayden Mankin"
 categories: ["Computer Science", "Javascript"]
 excerpt: "A write up on a puzzle called the \"The Chessboard Problem\""
-image: "/blog/coins-on-a-chessboard/6753ad67f3.png"
+image: "/blog/coins-on-a-chessboard/6753ad67f3.webp"
 imageWidth: 800
 imageHeight: 323
 imageAlt: "Coins on a Chessboard"
@@ -39,7 +39,7 @@ To solve this problem I'm going to start with an example of a 2x2 chessboard, ev
 
 
 
-<table><tbody><tr><td>0</td><td>1</td></tr><tr><td>2</td><td>3</td></tr></tbody></table>
+<table role="presentation"><tbody><tr><td>0</td><td>1</td></tr><tr><td>2</td><td>3</td></tr></tbody></table>
 
 
 
@@ -47,7 +47,7 @@ The problem doesn't actually need a 2D grid to be solved, we can just as easily 
 
 
 
-<table><tbody><tr><td>0</td><td>1</td><td>2</td><td>3</td></tr></tbody></table>
+<table role="presentation"><tbody><tr><td>0</td><td>1</td><td>2</td><td>3</td></tr></tbody></table>
 
 
 
@@ -57,7 +57,7 @@ It's also important to note that all of these numbers can be written in binary.
 
 
 
-<table><tbody><tr><td>00</td><td>01</td></tr><tr><td>10</td><td>11</td></tr></tbody></table>
+<table role="presentation"><tbody><tr><td>00</td><td>01</td></tr><tr><td>10</td><td>11</td></tr></tbody></table>
 
 
 
@@ -65,7 +65,7 @@ Next we can represent the board state in terms of heads and tails, or true and f
 
 
 
-<table><tbody><tr><td>Heads</td><td>Heads</td></tr><tr><td>Heads</td><td>Tails</td></tr></tbody></table>
+<table role="presentation"><tbody><tr><td>Heads</td><td>Heads</td></tr><tr><td>Heads</td><td>Tails</td></tr></tbody></table>
 
 
 
@@ -73,7 +73,7 @@ For our notation the above layout will match the following representation.
 
 
 
-<table><tbody><tr><td>True</td><td>True</td></tr><tr><td>True</td><td>False</td></tr></tbody></table>
+<table role="presentation"><tbody><tr><td>True</td><td>True</td></tr><tr><td>True</td><td>False</td></tr></tbody></table>
 
 
 
@@ -85,7 +85,7 @@ So our board state goes from:
 
 
 
-<table><tbody><tr><td>True</td><td>True</td></tr><tr><td>True</td><td>False</td></tr></tbody></table>
+<table role="presentation"><tbody><tr><td>True</td><td>True</td></tr><tr><td>True</td><td>False</td></tr></tbody></table>
 
 
 
@@ -93,7 +93,7 @@ To:
 
 
 
-<table><tbody><tr><td>True</td><td>False</td></tr><tr><td>True</td><td>False</td></tr></tbody></table>
+<table role="presentation"><tbody><tr><td>True</td><td>False</td></tr><tr><td>True</td><td>False</td></tr></tbody></table>
 
 
 
@@ -109,7 +109,7 @@ We will expand to a 4x4 for another example. The positions are going to be assig
 
 
 
-<table><tbody><tr><td>0000</td><td>0001</td><td>0010</td><td>0011</td></tr><tr><td>0100</td><td>0101</td><td>0110</td><td>0111</td></tr><tr><td>1000</td><td>1001</td><td>1010</td><td>1011</td></tr><tr><td>1100</td><td>1101</td><td>1110</td><td>1111</td></tr></tbody></table>
+<table role="presentation"><tbody><tr><td>0000</td><td>0001</td><td>0010</td><td>0011</td></tr><tr><td>0100</td><td>0101</td><td>0110</td><td>0111</td></tr><tr><td>1000</td><td>1001</td><td>1010</td><td>1011</td></tr><tr><td>1100</td><td>1101</td><td>1110</td><td>1111</td></tr></tbody></table>
 
 
 
@@ -117,7 +117,7 @@ The warden flips coins to give this board:
 
 
 
-<table><tbody><tr><td>False</td><td>False</td><td>False</td><td>True</td></tr><tr><td>False</td><td>True</td><td>False</td><td>False</td></tr><tr><td>True</td><td>False</td><td>True</td><td>False</td></tr><tr><td>True</td><td>False</td><td>False</td><td>False</td></tr></tbody></table>
+<table role="presentation"><tbody><tr><td>False</td><td>False</td><td>False</td><td>True</td></tr><tr><td>False</td><td>True</td><td>False</td><td>False</td></tr><tr><td>True</td><td>False</td><td>True</td><td>False</td></tr><tr><td>True</td><td>False</td><td>False</td><td>False</td></tr></tbody></table>
 
 
 
@@ -134,7 +134,7 @@ The new board state is:
 
 
 
-<table><tbody><tr><td>False</td><td>False</td><td>False</td><td>True</td></tr><tr><td>False</td><td>True</td><td>False</td><td>False</td></tr><tr><td>True</td><td>False</td><td>False</td><td>False</td></tr><tr><td>True</td><td>False</td><td>False</td><td>False</td></tr></tbody></table>
+<table role="presentation"><tbody><tr><td>False</td><td>False</td><td>False</td><td>True</td></tr><tr><td>False</td><td>True</td><td>False</td><td>False</td></tr><tr><td>True</td><td>False</td><td>False</td><td>False</td></tr><tr><td>True</td><td>False</td><td>False</td><td>False</td></tr></tbody></table>
 
 
 

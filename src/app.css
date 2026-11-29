@@ -16,7 +16,8 @@
 	font-family: 'JetBrains Mono';
 	src: url('/fonts/JetBrainsMono-Variable.woff2') format('woff2');
 	font-weight: 100 800;
-	font-display: swap;
+	/* body text: if this is slow to arrive on a first visit, keep the fallback rather than reflow */
+	font-display: optional;
 }
 
 :root {
@@ -33,7 +34,8 @@
 	--tangerine: #e2450e;
 	--focus-ring: #6124c4;
 
-	--font-display: 'Bowlby One', Impact, 'Arial Black', sans-serif;
+	/* Arial Black first: it is almost exactly as wide as Bowlby One, so titles don't re-wrap when the font loads */
+	--font-display: 'Bowlby One', 'Arial Black', Impact, sans-serif;
 	--font-typewriter: 'Special Elite', 'Courier New', Courier, monospace;
 	--font-mono: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
 

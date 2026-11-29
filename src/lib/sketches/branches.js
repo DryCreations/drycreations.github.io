@@ -1,143 +1,120 @@
 // Branching growth: agents climb from the bottom edge, thin out and split.
-// Hayden's sketch from the previous version of this site, changed only to draw inside a given
-// element and to take its colours from the theme.
+// Hayden's sketch from the previous version of this site, moved from p5 to the plain canvas and
+// given the theme's colours. `seeds` is how many stems start together, `speed` how many steps
+// run per frame.
 
-// `seeds` is how many stems start together and `speed` how many steps run per frame.
-export function branches(p, el, { seeds = 1, speed = 1 } = {}) {
-	const css = getComputedStyle(el);
-	const ink = p.color(css.getPropertyValue('--violet-text').trim());
-	const ground = p.color(css.getPropertyValue('--bg-000').trim());
-	const targetFrameRate = 30;
+export function branches(s, { seeds = 1, speed = 1 } = {}) {
+	const { ctx, random } = s;
+	const ink = s.color('--violet-text');
+	const ground = s.color('--bg-000');
 	const maxRuntime = 60000;
 
+	const maxAgents = Math.floor(random(20, 40));
+	const initialSize = random(12, 24);
+	const minSize = random(0.1, 3);
+	const branchAngle = Math.PI / random(8, 12);
+	const initialBranchProbability = random(0.002, 0.008);
+	const maxBranchLength = random(80, 150);
+	const minBranchLength = random(20, 40);
+	const iterations = Math.floor(random(5, 16));
 	let agents = [];
-	let maxAgents, initialSize, minSize, branchAngle, initialBranchProbability;
-	let maxBranchLength, minBranchLength, iterations;
-	let currentIteration = 0;
+	let round = 0;
 	let startTime;
 
-	p.setup = function () {
-		p.createCanvas(el.offsetWidth, el.offsetHeight);
-		maxAgents = Math.floor(p.random(20, 40));
-		initialSize = p.random(12, 24);
-		minSize = p.random(0.1, 3);
-		branchAngle = p.PI / p.random(8, 12);
-		initialBranchProbability = p.random(0.002, 0.008);
-		maxBranchLength = p.random(80, 150);
-		minBranchLength = p.random(20, 40);
-		iterations = Math.floor(p.random(5, 16));
-		p.background(ground);
-		p.frameRate(targetFrameRate);
-		p.noStroke();
-		startSimulation();
-	};
+	function agent(x, y, angle, size, branchProbability, maxLength) {
+		return {
+			x,
+			y,
+			angle,
+			size,
+			branchProbability,
+			maxLength,
+			length: 0,
+			step: random(0.1, 1),
+			angleStep: random(-Math.PI / 90, Math.PI / 90),
+			shrink: random(0.998, 0.999)
+		};
+	}
 
-	p.draw = function () {
-		if (p.millis() - startTime > maxRuntime) return nextRound();
-		for (let n = 0; n < speed; n++) grow();
-	};
+	function seed() {
+		startTime = performance.now();
+		agents = Array.from({ length: seeds }, () =>
+			agent(
+				random(s.width),
+				s.height + initialSize / 2,
+				-Math.PI / 2 + random(-Math.PI / 3, Math.PI / 3),
+				initialSize,
+				initialBranchProbability,
+				maxBranchLength
+			)
+		);
+	}
+
+	function nextRound() {
+		if (round >= iterations) return false;
+		// wash the last growth back toward the ground colour, then grow again
+		ctx.globalAlpha = 0.24;
+		ctx.fillStyle = ground;
+		ctx.fillRect(0, 0, s.width, s.height);
+		round++;
+		seed();
+	}
 
 	function grow() {
-		if (agents.length > maxAgents) agents.splice(maxAgents);
-
+		if (agents.length > maxAgents) agents.length = maxAgents;
+		ctx.globalAlpha = 0.6;
+		ctx.fillStyle = ink;
 		for (let i = agents.length - 1; i >= 0; i--) {
-			const agent = agents[i];
-			const gone =
-				agent.x < -50 || agent.x > p.width + 50 || agent.y < -50 || agent.size <= minSize;
-			if (gone || p.random() < p.map(agents.length, 0, maxAgents, 0.00001, 0.0005)) {
+			const a = agents[i];
+			const gone = a.x < -50 || a.x > s.width + 50 || a.y < -50 || a.size <= minSize;
+			if (gone || random() < 0.00001 + (agents.length / maxAgents) * 0.0005) {
 				agents.splice(i, 1);
 				continue;
 			}
-			agent.update();
-			agent.show();
-			if (
-				agent.length > minBranchLength &&
-				agent.branchProbability > 0.02 &&
-				agents.length < maxAgents
-			) {
-				const variance = p.random(-p.PI / 16, p.PI / 16);
+			a.angle += a.angleStep * (0.5 + a.length / 200);
+			let dy = Math.sin(a.angle) * a.step;
+			if (dy > 0) dy *= -0.5;
+			a.x += Math.cos(a.angle) * a.step;
+			a.y += dy;
+			a.size *= Math.pow(a.shrink, 0.8);
+			a.length += a.step;
+			if (a.length > minBranchLength) a.branchProbability *= 1.03;
+
+			ctx.beginPath();
+			ctx.arc(a.x, a.y, a.size / 2, 0, Math.PI * 2);
+			ctx.fill();
+
+			if (a.length > minBranchLength && a.branchProbability > 0.02 && agents.length < maxAgents) {
+				const variance = random(-Math.PI / 16, Math.PI / 16);
 				agents.splice(i, 1);
-				for (const angle of [
-					agent.angle - branchAngle + variance,
-					agent.angle + branchAngle + variance
-				]) {
+				for (const angle of [a.angle - branchAngle + variance, a.angle + branchAngle + variance]) {
 					// only branches that still point upward survive
-					if (p.sin(angle) < 0.1) {
+					if (Math.sin(angle) < 0.1) {
 						agents.push(
-							new Agent(
-								agent.x,
-								agent.y,
+							agent(
+								a.x,
+								a.y,
 								angle,
-								agent.size * p.random(0.7, 0.9),
-								agent.branchProbability * 1.5,
-								agent.maxLength * 0.95
+								a.size * random(0.7, 0.9),
+								a.branchProbability * 1.5,
+								a.maxLength * 0.95
 							)
 						);
 					}
 				}
 			}
 		}
-		if (agents.length === 0) nextRound();
 	}
 
-	p.windowResized = function () {
-		p.resizeCanvas(el.offsetWidth, el.offsetHeight);
-		p.background(ground);
-		currentIteration = 0;
-		startSimulation();
+	ctx.fillStyle = ground;
+	ctx.fillRect(0, 0, s.width, s.height);
+	seed();
+
+	return {
+		fps: 30,
+		draw() {
+			if (performance.now() - startTime > maxRuntime || agents.length === 0) return nextRound();
+			for (let n = 0; n < speed; n++) grow();
+		}
 	};
-
-	function nextRound() {
-		if (currentIteration >= iterations) return p.noLoop();
-		// wash the last growth back toward the ground colour, then grow again
-		ground.setAlpha(60);
-		p.fill(ground);
-		p.rect(0, 0, p.width, p.height);
-		ground.setAlpha(255);
-		currentIteration++;
-		startSimulation();
-	}
-
-	function startSimulation() {
-		startTime = p.millis();
-		agents = Array.from(
-			{ length: seeds },
-			() =>
-				new Agent(
-					p.random(p.width),
-					p.height + initialSize / 2,
-					-p.PI / 2 + p.random(-p.PI / 3, p.PI / 3),
-					initialSize,
-					initialBranchProbability,
-					maxBranchLength
-				)
-		);
-		p.loop();
-	}
-
-	class Agent {
-		constructor(x, y, angle, size, branchProbability, maxLength) {
-			Object.assign(this, { x, y, angle, size, branchProbability, maxLength, length: 0 });
-			this.step = p.random(0.1, 1);
-			this.angleStep = p.random(-p.PI / 90, p.PI / 90);
-			this.sizeMultiplier = p.random(0.998, 0.999);
-		}
-
-		update() {
-			this.angle += this.angleStep * (0.5 + this.length / 200);
-			let dy = p.sin(this.angle) * this.step;
-			if (dy > 0) dy *= -0.5;
-			this.x += p.cos(this.angle) * this.step;
-			this.y += dy;
-			this.size *= Math.pow(this.sizeMultiplier, 0.8);
-			this.length += this.step;
-			if (this.length > minBranchLength) this.branchProbability *= 1.03;
-		}
-
-		show() {
-			ink.setAlpha(150);
-			p.fill(ink);
-			p.ellipse(this.x, this.y, this.size, this.size);
-		}
-	}
 }

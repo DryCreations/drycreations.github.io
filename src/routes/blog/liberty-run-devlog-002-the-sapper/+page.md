@@ -5,7 +5,7 @@ author: "Hayden Mankin"
 categories: ["Liberty Run", "Devlog"]
 excerpt: ""
 original: "https://drycreations.itch.io/liberty-run/devlog/1789909/devlog-002-the-sapper"
-image: "/blog/liberty-run-devlog-002-the-sapper/01.png"
+image: "/blog/liberty-run-devlog-002-the-sapper/01.webp"
 imageWidth: 1280
 imageHeight: 720
 imageAlt: "The New Run screen with The Sapper picked"
@@ -14,10 +14,10 @@ imageAlt: "The New Run screen with The Sapper picked"
 <p>Hey, Dry again. Last time was the Bulwark, the character that keeps your stones alive. This time it’s the opposite one.</p>
 <h2>The Sapper</h2>
 <p><strong>The Sapper</strong> starts with Mine Stones and Collapse Stones, and demolition stones and relics come up more often through the run. Where the Bulwark adds liberties, the Sapper skips liberties altogether. Its stones don’t capture anything. They <strong>destroy</strong>.</p>
-<p><img src="/blog/liberty-run-devlog-002-the-sapper/01.png" alt="The New Run screen with The Sapper picked" width="1280" height="720" loading="lazy" />
+<p><img src="/blog/liberty-run-devlog-002-the-sapper/01.webp" alt="The New Run screen with The Sapper picked" width="1280" height="720" loading="lazy" />
 <em>The Sapper isn’t in the demo, but some of its stones are.</em></p>
 <p>The difference matters. A captured stone goes to whoever took it. A destroyed stone is just gone, and nobody keeps it.</p>
-<p><img src="/blog/liberty-run-devlog-002-the-sapper/02.png" alt="The cards of Mine, Collapse, Detonation and Sinkhole Stones" width="499" height="1041" loading="lazy" />
+<p><img src="/blog/liberty-run-devlog-002-the-sapper/02.webp" alt="The cards of Mine, Collapse, Detonation and Sinkhole Stones" width="499" height="1041" loading="lazy" />
 <em>Four of the Sapper’s stones. Let’s go through them.</em></p>
 <h2>Mine Stone</h2>
 <p><strong>When an enemy stone is placed next to it: destroys both.</strong></p>
@@ -43,7 +43,7 @@ imageAlt: "The New Run screen with The Sapper picked"
 <p>My intent with draw cards is to keep your hand stocked and help you retain special stones in hand, fish for more, work with effects that rely on hand size, or help keep up the pace in games like Scramble where turns no longer exist.</p>
 <h2>The shop</h2>
 <p>Between fights you’ll pass a shop. Everything is paid for in plain stones, the same ones you play, so every purchase makes your bag a little thinner.</p>
-<p><img src="/blog/liberty-run-devlog-002-the-sapper/06.png" alt="The shop: stones, relics and services" width="1280" height="720" loading="lazy" />
+<p><img src="/blog/liberty-run-devlog-002-the-sapper/06.webp" alt="The shop: stones, relics and services" width="1280" height="720" loading="lazy" />
 <em>Stones on the left, relics on the right, services along the bottom.</em></p>
 <p>Services are where a build comes together. You can remove a stone you don’t want, sell one, or pay to put an enchant on a stone you already have. A Sapper bag with a few plain stones removed draws its Mines a lot sooner.</p>
 <h2>Not in the demo</h2>
